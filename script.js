@@ -110,11 +110,11 @@ const portfolioData = {
             title: "Architectural Obscura",
             description: "Not what is seen, but what is left unseen. These photographs strip architecture down to its bones — light falling like a blade, shadows that breathe, concrete turned into quiet poetry. No people. No context. Just geometry, patience, and the weight of empty space.",
             images: [
-                "ARCH.png",
-                "ARCH2.png",
-                "ARCH3.png",
-                "ARCH4.png",
-                "ARCH5.png"
+                "ARCH.avif",
+                "ARCH2.avif",
+                "ARCH3.avif",
+                "ARCH4.avif",
+                "ARCH5.avif"
             ],
             date: "April 2026",
             category: "Architecture",
@@ -126,12 +126,12 @@ const portfolioData = {
             title: "Unconceptual Realities",
             description: "What happens when meaning steps aside? This series wanders into the gap between intention and accident. Landscapes without a center. Interiors that feel like memories you never had. Nothing here tries to be profound — and that is exactly why it is.",
             images: [
-                "UNC.png",
-                "UNC2.png",
-                "UNC3.png",
-                "UNC4.png",
-                "UNC5.png",
-                "UNC6.png"
+                "UNC.avif",
+                "UNC2.avif",
+                "UNC3.avif",
+                "UNC4.avif",
+                "UNC5.avif",
+                "UNC6.avif"
             ],
             date: "April 2026",
             category: "Unconceptual",
@@ -143,14 +143,14 @@ const portfolioData = {
             title: "Nature's Essence",
             description: "Forget the grand horizon. Here, nature is reduced to its quietest language — a single leaf, a breath of wind, the way light touches moss. No spectacle. No cliché. Just the soft, unspoken conversation between the earth and those who still know how to listen.",
             images: [
-                "NATURE.png",
-                "NATURE2.png",
-                "NATURE3.png",
-                "NATURE4.png",
-                "NATURE5.png",
-                "NATURE6.png",
-                "NATURE7.png",
-                "NATURE8.png"
+                "NATURE.avif",
+                "NATURE2.avif",
+                "NATURE3.avif",
+                "NATURE4.avif",
+                "NATURE5.avif",
+                "NATURE6.avif",
+                "NATURE7.avif",
+                "NATURE8.avif"
             ],
             date: "April 2026",
             category: "Nature",
@@ -162,14 +162,14 @@ const portfolioData = {
             title: "Human Void",
             description: "We are not our faces. We are the space around them. These portraits erase everything except presence itself — a shoulder, a silence, a shape where someone used to be. The body becomes architecture. The void becomes the story.",
             images: [
-                "HUMAN.png",
-                "HUMAN2.png",
-                "HUMAN3.png",
-                "HUMAN4.png",
-                "HUMAN5.png",
-                "HUMAN6.png",
-                "HUMAN7.png",
-                "HUMAN8.png"
+                "HUMAN.avif",
+                "HUMAN2.avif",
+                "HUMAN3.avif",
+                "HUMAN4.avif",
+                "HUMAN5.avif",
+                "HUMAN6.avif",
+                "HUMAN7.avif",
+                "HUMAN8.avif"
             ],
             date: "April 2026",
             category: "Human",
@@ -687,7 +687,7 @@ class Portfolio {
 
     getFallback(index) {
         const fallbacks = [
-            'images/HUMAN.png',
+            'images/HUMAN.avif',
         ];
         return fallbacks[(index || 0) % fallbacks.length];
     }
