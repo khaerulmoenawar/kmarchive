@@ -205,7 +205,7 @@ class Portfolio {
         this.isAudioPlaying = false;
         let saved = null; try { saved = localStorage.getItem('km-theme'); } catch (e) {}
         this.isDark = saved ? saved === 'dark' : true;
-        this.finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+        this.finePointer = matchMedia('(any-hover: hover) and (any-pointer: fine)').matches;
         this._pushed = false;
         this._lastFocus = null;
         this.mouseX = window.innerWidth / 2;
@@ -295,7 +295,19 @@ class Portfolio {
         if (!this.finePointer) return;
         const cursor = document.getElementById('cursor');
         const label  = document.getElementById('cursorLabel');
-        document.addEventListener('mousemove', e => { this.mouseX = e.clientX; this.mouseY = e.clientY; this._kickCursor?.(); }, { passive: true });
+        const moveCursor = e => {
+            // Only show the custom cursor for a real mouse/pen pointer.
+            if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+            this.mouseX = e.clientX;
+            this.mouseY = e.clientY;
+            cursor?.classList.add('is-visible');
+            this._kickCursor?.();
+        };
+        document.addEventListener('pointermove', moveCursor, { passive: true });
+        // Fallback for older browsers without Pointer Events.
+        if (!('onpointermove' in window)) {
+            document.addEventListener('mousemove', moveCursor, { passive: true });
+        }
         document.addEventListener('mousedown', () => cursor?.classList.add('clicking'));
         document.addEventListener('mouseup', () => cursor?.classList.remove('clicking'));
         const sel = 'a, button, select, .category-btn, .filter-select, .theme-toggle, .back-to-top, .audio-player, .gallery-item';
@@ -399,8 +411,12 @@ class Portfolio {
             const r = canvas.getBoundingClientRect();
             pageLeft = r.left + scrollX;
             pageTop = r.top + scrollY;
-            W = canvas.width = canvas.offsetWidth;
-            H = canvas.height = canvas.offsetHeight;
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            W = canvas.width = Math.round(canvas.offsetWidth * dpr);
+            H = canvas.height = Math.round(canvas.offsetHeight * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            W = canvas.offsetWidth;
+            H = canvas.offsetHeight;
             const cols = Math.max(1, Math.floor(W / 60)), rows = Math.max(1, Math.floor(H / 60));
             dots = [];
             for (let c = 0; c <= cols; c++) {
@@ -1535,7 +1551,24 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-window.KM_FX = { canvas: true, glow: true, tilt: true, cta: true };
+(() => {
+    const root = document.documentElement;
+    const nav = navigator;
+    const cores = nav.hardwareConcurrency || 8;
+    const memory = nav.deviceMemory || 8;
+    const saveData = !!(nav.connection && nav.connection.saveData);
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Keep the full visual experience on capable devices; quietly reduce only
+    // expensive decoration on older / memory-constrained / data-saving devices.
+    const lowEnd = cores <= 4 || memory <= 4 || saveData;
+    if (lowEnd && !new URLSearchParams(location.search).has('nolite')) root.classList.add('lite');
+    window.KM_FX = {
+        canvas: !lowEnd && !reducedMotion,
+        glow: !lowEnd && !reducedMotion,
+        tilt: !lowEnd && !reducedMotion,
+        cta: !lowEnd && !reducedMotion
+    };
+})();
 window.KM_BUILD = '2026-11-22a';
 (() => {
     const q = new URLSearchParams(location.search);

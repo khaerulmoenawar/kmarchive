@@ -66,7 +66,7 @@ body {
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    cursor: none;
+    cursor: auto;
     transition: background 0.6s var(--ease-smooth), color 0.6s var(--ease-smooth);
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
@@ -127,8 +127,14 @@ body.modal-open { overflow: hidden; }
     transform: translate(-50%, -50%);
 }
 
-@media (hover: none), (max-width: 768px) {
-    .cursor { display: none; }
+.cursor {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+.cursor.is-visible {
+    visibility: visible;
+    opacity: 1;
 }
 
 .cursor-dot {
@@ -1001,7 +1007,7 @@ html { scroll-padding-top: 96px; }
 
 .header.menu-open { transform: none; }
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) and (any-pointer: fine) {
     *, *::before, *::after { cursor: none !important; }
     .cursor { display: block; }
 }
@@ -1362,3 +1368,39 @@ html.img-fade .item-image:not(.is-loaded), html.img-fade .item-image.is-error { 
 }
 
 body.modal-open .orb, body.lb-open .orb, body.pal-open .orb { animation-play-state: paused; }
+
+
+/* -------------------------------------------------------
+   Adaptive performance layer — older / low-memory devices
+   ------------------------------------------------------- */
+.lite .noise-overlay { display: none !important; }
+.lite .ambient-orbs, .lite .orb { animation: none !important; }
+.lite .orb { opacity: 0 !important; }
+.lite .hero-glow { display: none !important; }
+.lite .hero-canvas { display: none !important; }
+.lite .item-image, .lite .modal-gallery-item img { filter: none !important; }
+.lite .gallery-item:hover .item-image { transform: none !important; }
+.lite .item-image-container { transform: none !important; }
+.lite .modal-image.swap { animation: none !important; }
+.lite .audio-visualizer span { animation: none !important; }
+.lite .section-number, .lite .scroll-thumb { animation: none !important; }
+.lite .modal.active .modal-info-panel > *,
+.lite .modal.active .modal-gallery { animation: none !important; }
+
+/* Keep interaction feedback crisp while avoiding expensive motion. */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Small screens and touch devices get simpler paint effects automatically. */
+@media (max-width: 768px), (pointer: coarse) {
+    .noise-overlay { display: none !important; }
+    .ambient-orbs { opacity: 0.45; }
+    .item-image, .modal-gallery-item img { filter: none; }
+}
