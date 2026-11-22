@@ -179,6 +179,18 @@ const portfolioData = {
     ],
 };
 
+const ICONS = {
+    'play': '<polygon fill="currentColor" points="7 4 20 12 7 20"/>',
+    'pause': '<rect fill="currentColor" x="6" y="4" width="4" height="16"/><rect fill="currentColor" x="14" y="4" width="4" height="16"/>',
+    'volume-up': '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>',
+    'volume-mute': '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/>',
+    'moon': '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>',
+    'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',
+    'images': '<rect x="6" y="2" width="16" height="16" rx="2"/><path d="M2 6v14a2 2 0 0 0 2 2h14"/><circle cx="12" cy="8" r="1.5"/><path d="m22 13-3-3-7 7"/>',
+    'arrow-up-right-from-square': '<path d="M7 17 17 7M8 7h9v9"/>'
+};
+const svgIcon = (name, cls) => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+
 class Portfolio {
     constructor() {
         this.currentItem = null;
@@ -337,6 +349,8 @@ class Portfolio {
         }
         const ctx = canvas.getContext('2d');
         const B = 6, LO = 0.06, SPAN = 0.27;
+        const FILL = Array.from({ length: B }, (_, i) => `rgba(200,184,154,${(LO + (i + 0.5) * SPAN / B).toFixed(3)})`);
+        let bk = new Uint8Array(0);
         let W = 0, H = 0, dots = [], raf = 0, visible = true, pageLeft = 0, pageTop = 0, rt = 0;
 
         const wake = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(draw); };
@@ -346,10 +360,10 @@ class Portfolio {
             if (!visible || document.hidden || document.documentElement.classList.contains('lite')) return;
             const mx = this.mouseX + scrollX - pageLeft;
             const my = this.mouseY + scrollY - pageTop;
-            const paths = Array.from({ length: B }, () => new Path2D());
             let moving = false;
             ctx.clearRect(0, 0, W, H);
-            for (const d of dots) {
+            for (let n = 0; n < dots.length; n++) {
+                const d = dots[n];
                 const dx = mx - d.x, dy = my - d.y;
                 const d2 = dx * dx + dy * dy;
                 let ax = 0, ay = 0, alpha = LO;
@@ -365,13 +379,18 @@ class Portfolio {
                 const vy = (d.oy - d.y) * 0.04 + ay;
                 d.x += vx; d.y += vy;
                 if (vx > 0.01 || vx < -0.01 || vy > 0.01 || vy < -0.01) moving = true;
-                const p = paths[Math.min(B - 1, Math.max(0, Math.floor((alpha - LO) / SPAN * B)))];
-                p.moveTo(d.x + d.size, d.y);
-                p.arc(d.x, d.y, d.size, 0, 6.2832);
+                bk[n] = Math.min(B - 1, Math.max(0, Math.floor((alpha - LO) / SPAN * B)));
             }
             for (let i = 0; i < B; i++) {
-                ctx.fillStyle = `rgba(200,184,154,${(LO + (i + 0.5) * SPAN / B).toFixed(3)})`;
-                ctx.fill(paths[i]);
+                ctx.beginPath();
+                for (let n = 0; n < dots.length; n++) {
+                    if (bk[n] !== i) continue;
+                    const d = dots[n];
+                    ctx.moveTo(d.x + d.size, d.y);
+                    ctx.arc(d.x, d.y, d.size, 0, 6.2832);
+                }
+                ctx.fillStyle = FILL[i];
+                ctx.fill();
             }
             if (moving) raf = requestAnimationFrame(draw);
         };
@@ -390,6 +409,7 @@ class Portfolio {
                     dots.push({ x, y, ox: x, oy: y, size: Math.random() * 1.2 + 0.3 });
                 }
             }
+            bk = new Uint8Array(dots.length);
             wake();
         };
 
@@ -411,6 +431,7 @@ class Portfolio {
         if (!el) return;
 
         const tick = () => {
+            if (document.hidden) return;
             const now = new Date();
             const h = String(now.getHours()).padStart(2, '0');
             const m = String(now.getMinutes()).padStart(2, '0');
@@ -420,6 +441,7 @@ class Portfolio {
 
         tick();
         setInterval(tick, 1000);
+        document.addEventListener('visibilitychange', tick);
     }
 
     setupMobileNav() {
@@ -722,8 +744,8 @@ class Portfolio {
                     <div class="item-title">${item.title}</div>
                     <div class="item-date">${item.date}</div>
                 </div>
-                ${showBadge ? `<div class="item-photo-count"><i class="fas fa-images"></i> ${badgeCount}</div>` : ''}
-                <div class="item-view"><i class="fas fa-arrow-up-right-from-square"></i></div>
+                ${showBadge ? `<div class="item-photo-count">${svgIcon('images')} ${badgeCount}</div>` : ''}
+                <div class="item-view">${svgIcon('arrow-up-right-from-square')}</div>
             </div>
         `;
 
@@ -792,7 +814,7 @@ class Portfolio {
                 const isL = !src.startsWith('http');
                 const fbThumb = this.getFallback(i);
                 const fbMain  = this.getFallback(i);
-                thumb.innerHTML = `<img src="${src}" alt="${item.title} — Photo ${i + 1}" loading="lazy" ${isL ? `onerror="this.onerror=null;this.src='${fbThumb}'"` : ''}>`;
+                thumb.innerHTML = `<img src="${src}" alt="${item.title} — Photo ${i + 1}" loading="lazy" decoding="async" fetchpriority="low" ${isL ? `onerror="this.onerror=null;this.src='${fbThumb}'"` : ''}>`;
                 thumb.addEventListener('click', () => {
                     const mainImg = document.getElementById('modalImage');
                     mainImg.src = src;
@@ -954,10 +976,10 @@ class Portfolio {
         volumeBtn?.addEventListener('click', () => {
             if (this.audio.volume > 0) {
                 this.audio.volume = 0;
-                volumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                volumeBtn.innerHTML = svgIcon('volume-mute');
             } else {
                 this.audio.volume = 0.25;
-                volumeBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                volumeBtn.innerHTML = svgIcon('volume-up');
             }
         });
     }
@@ -1088,9 +1110,7 @@ class Portfolio {
         document.body.classList.toggle('light-mode', !this.isDark);
         const icon = document.querySelector('.theme-icon');
         if (icon) {
-            const next = document.createElement('i');
-            next.className = `fas fa-${this.isDark ? 'moon' : 'sun'} theme-icon`;
-            icon.replaceWith(next);
+            icon.outerHTML = svgIcon(this.isDark ? 'moon' : 'sun', 'theme-icon');
         }
         document.querySelector('meta[name="theme-color"]')?.setAttribute('content', this.isDark ? '#080808' : '#f5f5f0');
     }
@@ -1515,43 +1535,8 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-(() => {
-    const F = 'fill="currentColor"';
-    const P = {
-        'play': `<polygon ${F} points="7 4 20 12 7 20"/>`,
-        'pause': `<rect ${F} x="6" y="4" width="4" height="16"/><rect ${F} x="14" y="4" width="4" height="16"/>`,
-        'volume-up': '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>',
-        'volume-mute': '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/>',
-        'moon': '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>',
-        'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',
-        'arrow-up': '<path d="M12 19V5M5 12l7-7 7 7"/>',
-        'arrow-left': '<path d="M19 12H5M12 19l-7-7 7-7"/>',
-        'arrow-right': '<path d="M5 12h14M12 5l7 7-7 7"/>',
-        'images': '<rect x="6" y="2" width="16" height="16" rx="2"/><path d="M2 6v14a2 2 0 0 0 2 2h14"/><circle cx="12" cy="8" r="1.5"/><path d="m22 13-3-3-7 7"/>',
-        'arrow-up-right-from-square': '<path d="M7 17 17 7M8 7h9v9"/>'
-    };
-    const swap = el => {
-        const names = [...el.classList];
-        const key = names.filter(c => c.startsWith('fa-')).map(c => c.slice(3)).find(c => P[c]);
-        if (!key) return;
-        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        svg.setAttribute('viewBox', '0 0 24 24');
-        svg.setAttribute('aria-hidden', 'true');
-        svg.setAttribute('class', ['ico', ...names.filter(c => c !== 'fas' && !c.startsWith('fa-'))].join(' '));
-        svg.innerHTML = P[key];
-        el.replaceWith(svg);
-    };
-    const run = root => root.querySelectorAll && root.querySelectorAll('i.fas').forEach(swap);
-    run(document);
-    new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(n => {
-        if (n.nodeType !== 1) return;
-        if (n.matches('i.fas')) swap(n); else run(n);
-    }))).observe(document.body, { childList: true, subtree: true });
-})();
-
-
 window.KM_FX = { canvas: true, glow: true, tilt: true, cta: true };
-window.KM_BUILD = '2026-11-12c';
+window.KM_BUILD = '2026-11-22a';
 (() => {
     const q = new URLSearchParams(location.search);
     (q.get('fx') || '').split(',').forEach(t => { if (t[0] === '-' && t.slice(1) in KM_FX) KM_FX[t.slice(1)] = false; });
@@ -1562,7 +1547,8 @@ window.KM_BUILD = '2026-11-12c';
     };
     if ((navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory || 8) <= 2) root.classList.add('lite');
     let box = null, frames = 0, long = 0, worst = 0, t0 = 0, last = 0, active = 0, probe = 0, sum = 0;
-    const touch = () => { active = performance.now() + 300; };
+    let spin = false;
+    const touch = () => { active = performance.now() + 300; if (!spin && !box) { spin = true; last = 0; requestAnimationFrame(tick); } };
     addEventListener('scroll', touch, { passive: true });
     addEventListener('pointermove', touch, { passive: true });
     if (q.has('perf')) {
@@ -1585,9 +1571,9 @@ window.KM_BUILD = '2026-11-12c';
             box.textContent += '\n' + buildLine();
             frames = long = worst = 0; t0 = now;
         }
-        if (box || (!root.classList.contains('lite') && !q.has('nolite'))) requestAnimationFrame(tick);
+        if (box || (now < active + 120 && !root.classList.contains('lite') && !q.has('nolite'))) requestAnimationFrame(tick); else spin = false;
     };
-    requestAnimationFrame(tick);
+    if (q.has('perf')) requestAnimationFrame(tick);
 })();
 
 
@@ -1728,25 +1714,6 @@ window.KM_BUILD = '2026-11-12c';
     fab.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
     fab.addEventListener('click', open);
     document.body.appendChild(fab);
-})();
-
-
-(() => {
-    document.querySelectorAll('.gallery-grid[role="list"]').forEach(g => g.removeAttribute('role'));
-    const hero = document.querySelector('.hero');
-    if (hero && !document.querySelector('main')) {
-        const main = document.createElement('main');
-        main.id = 'main';
-        hero.parentNode.insertBefore(main, hero);
-        let n = hero;
-        while (n && !n.matches('.modal, script, .lightbox, .km-pal')) { const next = n.nextElementSibling; main.appendChild(n); n = next; }
-    }
-    if (!document.querySelector('meta[name="description"]')) {
-        const m = document.createElement('meta');
-        m.name = 'description';
-        m.content = "KM's Archive: written and visual pieces by Khaerul on love, life and memory.";
-        document.head.appendChild(m);
-    }
 })();
 
 

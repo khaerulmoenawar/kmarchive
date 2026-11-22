@@ -5,9 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#080808">
     <title>KM's Archive</title>
+    <meta name="description" content="KM's Archive: written and visual pieces by Khaerul on love, life and memory.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&display=swap"></noscript>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -43,18 +45,18 @@
         <div class="audio-visualizer" id="audioViz" aria-hidden="true">
             <span></span><span></span><span></span><span></span><span></span>
         </div>
-        <button class="audio-btn" id="playBtn" aria-label="Play music"><i class="fas fa-play"></i></button>
-        <button class="audio-btn" id="pauseBtn" style="display:none;" aria-label="Pause music"><i class="fas fa-pause"></i></button>
+        <button class="audio-btn" id="playBtn" aria-label="Play music"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon fill="currentColor" points="7 4 20 12 7 20"/></svg></button>
+        <button class="audio-btn" id="pauseBtn" style="display:none;" aria-label="Pause music"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect fill="currentColor" x="6" y="4" width="4" height="16"/><rect fill="currentColor" x="14" y="4" width="4" height="16"/></svg></button>
         <span class="audio-track">Soldier, Poet, King</span>
-        <button class="audio-btn" id="volumeBtn" aria-label="Toggle volume"><i class="fas fa-volume-up"></i></button>
+        <button class="audio-btn" id="volumeBtn" aria-label="Toggle volume"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>
     </div>
 
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme">
-        <i class="fas fa-moon theme-icon"></i>
+        <svg class="ico theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
     </button>
 
     <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
     </a>
 
     <header class="header" id="header">
@@ -75,6 +77,7 @@
         <div class="header-time" id="headerTime" aria-live="off"></div>
     </header>
 
+    <main id="main">
     <section class="hero" id="home" aria-label="Hero">
         <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
         <div class="hero-content">
@@ -145,7 +148,7 @@
                 </h2>
                 <p class="section-subtitle">Linguistic explorations on life and love—distilling the vastness of human experience into its most meaningful forms.</p>
             </div>
-            <div class="gallery-grid eloquentia-gallery" role="list"></div>
+            <div class="gallery-grid eloquentia-gallery"></div>
         </div>
     </section>
 
@@ -160,7 +163,7 @@
                 </h2>
                 <p class="section-subtitle">Visual observations of light and shadow—capturing the random fragments of existence that the heart chooses to remember.</p>
             </div>
-            <div class="gallery-grid lucentia-gallery" role="list"></div>
+            <div class="gallery-grid lucentia-gallery"></div>
         </div>
     </section>
 
@@ -208,6 +211,8 @@
         </div>
     </section>
 
+    </main>
+
     <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-backdrop" id="modalBackdrop"></div>
         <button class="modal-close" id="modalClose" aria-label="Close">
@@ -250,8 +255,8 @@
                         </div>
                     </div>
                     <div class="modal-nav-row">
-                        <button class="modal-nav-btn" id="modalPrev" aria-label="Previous item"><i class="fas fa-arrow-left"></i> Prev</button>
-                        <button class="modal-nav-btn" id="modalNext" aria-label="Next item">Next <i class="fas fa-arrow-right"></i></button>
+                        <button class="modal-nav-btn" id="modalPrev" aria-label="Previous item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Prev</button>
+                        <button class="modal-nav-btn" id="modalNext" aria-label="Next item">Next <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
                     </div>
                     <p class="modal-swipe-hint">← swipe to navigate →</p>
                 </div>
