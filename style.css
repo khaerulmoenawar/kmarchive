@@ -1358,7 +1358,10 @@ html.img-fade .item-image:not(.is-loaded), html.img-fade .item-image.is-error { 
 }
 
 
-:root { --km-build: '2026-11-22b'; }
+html { color-scheme: dark; }
+html:has(body.light-mode) { color-scheme: light; }
+
+:root { --km-build: '2026-11-23a'; }
 
 @media (hover: none), (pointer: coarse) {
     .noise-overlay { display: none; }

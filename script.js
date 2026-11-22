@@ -272,10 +272,13 @@ class Portfolio {
             if (progress >= 100) {
                 progress = 100;
                 clearInterval(interval);
-                setTimeout(() => {
+                const fonts = document.fonts && document.fonts.ready
+                    ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))])
+                    : Promise.resolve();
+                setTimeout(() => fonts.then(() => {
                     loader.classList.add('hidden');
                     setTimeout(() => this.startHeroAnimations(), 380);
-                }, 600);
+                }), 600);
             }
 
             bar.style.transform = `scaleX(${progress / 100})`;
@@ -813,6 +816,7 @@ class Portfolio {
             modalBody.classList.remove('eloquentia-modal');
             const modalImage = document.getElementById('modalImage');
             const isLocal = !item.images[0].startsWith('http');
+            modalImage.fetchPriority = 'high';
             modalImage.src = item.images[0];
             if (isLocal) {
                 modalImage.onerror = () => {
@@ -831,6 +835,12 @@ class Portfolio {
             imagesToShow.forEach((src, i) => {
                 const thumb = document.createElement('div');
                 thumb.className = `modal-gallery-item${i === 0 ? ' active' : ''}`;
+                thumb.tabIndex = 0;
+                thumb.setAttribute('role', 'button');
+                thumb.setAttribute('aria-label', `Show photo ${i + 1} of ${item.images.length}`);
+                thumb.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); thumb.click(); }
+                });
                 const isL = !src.startsWith('http');
                 const fbThumb = this.getFallback(i);
                 const fbMain  = this.getFallback(i);
@@ -1390,6 +1400,9 @@ class Lightbox {
         this.img.src = src;
         this.img.alt = `${this.seriesTitle} — ${idx + 1}`;
 
+        const n = this.images.length;
+        if (n > 1) [(idx + 1) % n, (idx - 1 + n) % n].forEach(k => { const w = new Image(); w.decoding = 'async'; w.src = this.images[k]; });
+
         this.title.textContent   = this.seriesTitle;
         this.counter.textContent = `${String(idx + 1).padStart(2,'0')} / ${String(this.images.length).padStart(2,'0')}`;
 
@@ -1576,7 +1589,7 @@ document.addEventListener('DOMContentLoaded', () => {
         cta: !lowEnd && !reducedMotion
     };
 })();
-window.KM_BUILD = '2026-11-22b';
+window.KM_BUILD = '2026-11-23a';
 (() => {
     const q = new URLSearchParams(location.search);
     (q.get('fx') || '').split(',').forEach(t => { if (t[0] === '-' && t.slice(1) in KM_FX) KM_FX[t.slice(1)] = false; });
