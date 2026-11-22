@@ -1589,7 +1589,7 @@ document.addEventListener('DOMContentLoaded', () => {
         cta: !lowEnd && !reducedMotion
     };
 })();
-window.KM_BUILD = '2026-11-23a';
+window.KM_BUILD = '2026-11-23b';
 (() => {
     const q = new URLSearchParams(location.search);
     (q.get('fx') || '').split(',').forEach(t => { if (t[0] === '-' && t.slice(1) in KM_FX) KM_FX[t.slice(1)] = false; });
