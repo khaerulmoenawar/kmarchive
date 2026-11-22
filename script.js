@@ -86,7 +86,7 @@ const portfolioData = {
         {
             id: "WR-2025-010",
             title: "sebuah pena",
-            description: "Sejak dulu, selalu terpatri dalam pikiran bahwasanya hidup itu ialah sebuah naskah yang sudah ditentukan jalan ceritanya akan kemana dan seperti apa, tanpa kita bisa mengubah cerita tersebut. seakan-akan bahwa kita hanyalah pemeran dalam sebuah cerita yang bernama 'kehidupan', hanya perlu mengikuti jejak yang telah digariskan, membiarkan segalanya mengalir begitu saja, tanpa kita menggenggam kemudi, tanpa memiliki daya untuk mengubah arah.<br><br>tapi, bagaimana jikalau ternyata itu semua keliru? bagaimana jika ternyata dibalik hal tersebut yang sering disebut dengan 'takdir' itu, kita memiliki peranan yang lebih dari hanya sekadar pemeran? mungkin saja, bukan hanya pada suratan semata kemana kita akan berlabuh, melainkan pada keberanian kita untuk menuliskan kembali babak-babak kehidupan yang belum , mengguratkan cerita kita sendiri, dan menjadi penulis dalam kisah kita sendiri untuk kemananya kita akan berlabuh.<br><br>dalam salah satu kutipan buku yang pernah kubaca, terdapat sebuah analogi bahwa hidup itu diibaratkan seperti sebuah catur. kita itu bagaikan pion-pion kecil, yang seringkali dianggap tak berarti, sering diremehkan, bahkan keberadaannya seolah luput dari eksistensi. tapi, kutipan tersebut melanjutkan, jika pion itu bisa gigih untuk terus melangkah, melewati semua rintangan, dan berhasil mencapai ujung papan, maka ia akan bermetamorfosis. pion tak berharga tersebut bisa berubah menjadi benteng yang kokoh, kuda yang lincah, atau menteri yang paling berkuasa. persis seperti hidup kita. jika kita mampu untuk bertahan dan menaklukkan setiap ujian, kita pun bisa melampaui segala batasan. kita bisa menjadi jauh lebih hebat dari mereka yang pernah meremehkan, bahkan menjelma menjadi sesuatu yang jauh lebih berarti dari yang pernah kita bayangkan.<br><br>yang menjadi pertanyaan mendalam dan sering luput dari pikiran, bagaimana jika kita ternyata lebih dari hanya sekadar pion dari permainan catur itu? bagaimana jika tangan kitalah yang memegang kendali, menggerakkan setiap pion di papan kehidupan? bagaimana kalai kita adalah pemain catur itu, yang berhak menentukan ke mana setiap pion akan melangkah, ke arah mana takdir permainan ini akan kita bawa? mungkin, di sanalah letak kekuatan yang tak kita sadari untuk bisa merangkai mahakarya kisah kita sendiri."
+            description: "Sejak dulu, selalu terpatri dalam pikiran bahwasanya hidup itu ialah sebuah naskah yang sudah ditentukan jalan ceritanya akan kemana dan seperti apa, tanpa kita bisa mengubah cerita tersebut. seakan-akan bahwa kita hanyalah pemeran dalam sebuah cerita yang bernama 'kehidupan', hanya perlu mengikuti jejak yang telah digariskan, membiarkan segalanya mengalir begitu saja, tanpa kita menggenggam kemudi, tanpa memiliki daya untuk mengubah arah.<br><br>tapi, bagaimana jikalau ternyata itu semua keliru? bagaimana jika ternyata dibalik hal tersebut yang sering disebut dengan 'takdir' itu, kita memiliki peranan yang lebih dari hanya sekadar pemeran? mungkin saja, bukan hanya pada suratan semata kemana kita akan berlabuh, melainkan pada keberanian kita untuk menuliskan kembali babak-babak kehidupan yang belum , mengguratkan cerita kita sendiri, dan menjadi penulis dalam kisah kita sendiri untuk kemananya kita akan berlabuh.<br><br>dalam salah satu kutipan buku yang pernah kubaca, terdapat sebuah analogi bahwa hidup itu diibaratkan seperti sebuah catur. kita itu bagaikan pion-pion kecil, yang seringkali dianggap tak berarti, sering diremehkan, bahkan keberadaannya seolah luput dari eksistensi. tapi, kutipan tersebut melanjutkan, jika pion itu bisa gigih untuk terus melangkah, melewati semua rintangan, dan berhasil mencapai ujung papan, maka ia akan bermetamorfosis. pion tak berharga tersebut bisa berubah menjadi benteng yang kokoh, kuda yang lincah, atau menteri yang paling berkuasa. persis seperti hidup kita. jika kita mampu untuk bertahan dan menaklukkan setiap ujian, kita pun bisa melampaui segala batasan. kita bisa menjadi jauh lebih hebat dari mereka yang pernah meremehkan, bahkan menjelma menjadi sesuatu yang jauh lebih berarti dari yang pernah kita bayangkan.<br><br>yang menjadi pertanyaan mendalam dan sering luput dari pikiran, bagaimana jika kita ternyata lebih dari hanya sekadar pion dari permainan catur itu? bagaimana jika tangan kitalah yang memegang kendali, menggerakkan setiap pion di papan kehidupan? bagaimana kalau kita adalah pemain catur itu, yang berhak menentukan ke mana setiap pion akan melangkah, ke arah mana takdir permainan ini akan kita bawa? mungkin, di sanalah letak kekuatan yang tak kita sadari untuk bisa merangkai mahakarya kisah kita sendiri."
             + "<br><br>seringkali, kita terlalu terpaku akan bayang-bayang takdir kehidupan yang kita sangka telah terpahat, sehingga rasa takut membekukan langkah. ketakutan itu menjerat, menghalangi kita untuk memutar kemudi, atau sekadar menentukan ke mana babak cerita kita akan bernaung. padahal kenyataannya, kitalah yang memiliki narasi. kitalah yang memegang pena, yang berhak untuk mengguratkan alur, dan yang menentukan ke arah mana kisah kita akan melaju. setiap detiknya ialah tinta baru, setiap keputusan adalah goresan pena, dan setiap nafas adalah kesempatan untuk menulis ulang babak yang belum usai.<br><br>namun, kesadaran ini tak lantas datang tanpa rintangan, sebab rintangan selalu membayangi. kerapkali, dinding tak kasat mata bernama 'keraguan' berdiri kokoh di hadapan kita. kita memilih untuk diam, membiarkan waktu berlalu, takut untuk melangkah keluar dari zona nyaman yang sudah familiar, meski tak lagi menghidupkan. kita telah terbenam dalam ilusi bahwa pasrah adalah pilihan paling aman, lupa bahwa inersia pun adalah sebuah keputusan - sebuah keputusan untuk menyerahkan pena pada angin, membiarkan kisah kita ditulis oleh kebetulan, atau bahkan diwarnai oleh penyesalan atas babak-babak yang tak pernah kita mulai. akankah kita terus membiarkan pena kita tetap tak bertinta, hanya karena kita takut untuk mulai menulis?<br><br>maka, mungkin inilah saatnya. saatnya untuk merobek naskah lama yang tak pernah kita tulis, dan memulai lembaran baru dengan penuh keberanian. kita bukan sekadar pion yang bergerak di atas papan, melainkan pemain yang menggerakan setiap pion dengan tujuan. dan percayalah, kisah terhebat adalah yang kita tulis sendiri, dengan keringat, air mata, dan keberanian untuk menaklukkan setiap kebimbangan dan ketakutan.",
             date: "Nov 2025",
             category: "Life",
@@ -97,7 +97,7 @@ const portfolioData = {
             id: "WR-2025-011",
             title: "terpaksa dewasa",
             description: "Sering kali terlintas dalam kepala pada saat masih kecil 'ingin sekali untuk cepat-cepat menjadi dewasa'. dalam bayangan si kecil itu, ia merasa bahwa jika ia dewasa kelak, ia bisa melakukan banyak hal, tanpa harus mendapatkan larangan dari orang dewasa lainnya. ia berpikir bahwasanya menjadi dewasa itu sebuah puncak dari kebahagiaan dan kebebasan yang selalu ia idam-idamkan. bisa makan cokelat dan permen sepuasnya, bisa bermain sebebas-bebasnya, tidak lagi dipaksa untuk berangkat sekolah, tidak lagi disuruh-suruh  mandi, serta tak lagi dimarahi ketika senja tiba dan ia masih asyik bermain dengan teman-teman ia.<br><br>si kecil itu sedang menenun harapan dan ekspektasi akan dirinya tentang seperti apa dunia ketika ia dewasa kelak. ia berimajinasi bahwa ketika tubuhnya bertambah tinggi dan usianya bertambah besar, segala hal yang tampak rumit dihidupnya sekarang ini akan menjadi lebih mudah. ia yakin bahwa menjadi dewasa berarti memiliki kendali penuh akan kehidupannya - ia bebas dalam memilih, menentukan, memutuskan, dan bebas dalam melakukan apa pun tanpa adanya campur tangan dari siapa pun. dalam kepalanya, kedewasaan tampak seperti tempat yang lapang dan menyenangkan, jauh dari batasan yang selama ini ia kira hanya dibuat menghalangi kebahagiaannya.<br><br>seiring waktu berlalu, si kecil yang perlahan mendewasa itu mulai merasakan sedikit demi sedikit akan realita dunia dewasa yang ternyata tak sehangat dan semudah seperti apa yang ia bayang-bayangkan dulu. ada hari-hari di mana ia harus menahan diri, meski hatinya ingin sekali untuk bebas, adakalanya ketika kewajiban datang lebih cepat daripada keinginannya sendiri. perlahan-lahan ia mulai menyadari bahwa kebebasan yang dulu ia idamkan selalu datang berdampingan dengan tanggung jawab yang tak pernah ia perhitungkan sebelumnya. lalu pada akhirnya, ketika seluruh tuntutan itu benar-benar menumpuk di pundaknya, barulah ia memahami sepenuhnya bahwa ekspektasinya pada saat ia kecil tentang kedewasaan itu bukan hanya meleset, melainkan sama sekali tidak tergambarkan oleh kenyataan realita yang ia hadapi sekarang."
-            + "<br><br>si kecil itu yang sekarang telah berubah menjadi si dewasa mulai menyadari bahwa kedewasaan tak seindah seperti apa yang dulu ia bayangkan, bahkan tak sedikit pun ia pernah terbayangkan bahwa ternyata realita dewasa semengecewakan itu. terdapat banyak sekali hal-hal yang harus ia tanggung sendiri, tanpa tempat mengadu seperti saat ia masih kecil dulu. si dewasa mulai merasakan bahwa setiap keputusan membawa konsekuensinya tersendiri, setiap langkah menuntut keberanian yang terkadang tak ia miliki, dan setiap hari dipenuhi dengan tuntutan yang tak sedikit pun memberikan ruang baginya untuk sekadar bernafas lega. dalam keheningan yang sering muncul di sela-sela kehektikan dunia, ia akhirnya benar-benar memahami bahwa menjadi dewasa bukanlah suatu pencapaian yang manis, melainkan perjalan panjang yang mengajarkannya tentang ketabahan - sesuatu yang tak pernah ia bayangkan pada saat dahulu ketika ia mengidam-idamkan kebebasan tanpa batas.<br><br>namun meski begitu, satu yang ia sadari, bahwa seberapa berat dan kerasnya hidup, ia harus terus tetap melangkah. dan di antara pahit yang harus ia telan, ia menemukan satu hal yang dulu ia tak pernah sadari, bahwa bertahan pun adalah bentuk keberanian, dan keberanian itulah yang membuatnya terus tumbuh, meski dunia tak lagi semanis seperti harapan masa kecilnya.<br><br>di tengah semua tuntutan dan tekanan yang terus datang silih berganti ke dalam hidupnya, ia sering kali merindukan masa kecilnya - masa ketika hidup terasa jauh lebih sederhana, ketika bahagia tidak harus dicari, dan ketika dunia masih tampak begitu hangat dan aman. ada saatnya ketika ia berharap untuk bisa kembali, meski hanya sejenak, merasakan lagi kepolosan yang dulu ia miliki tanpa sadar.<br><br>tapi pada akhirnya, si kecil yang telah menjadi si dewasa itu belajar bahwa meskipun masa kecil tak mungkin kembali, kenangan tentangnya tetap menjadi tempat ia beristirahat sejenak di dalam kepalanya. dari semua pahit dan manis yang ia temui, ia mulai memahami bahwa kedewasaan bukan tentang seberapa keras ia harus bertahan, melainkan seberapa lembut ia mampu menerima dirinya sendiri. dan walaupun kehidupan dewasa tak pernah seindah ekspektasi lamanya, ia tahu bahwa di setiap langkah yang kini ia ambil, ia sedang membangun versi baru dari kebahagiaan - kebahagiaan yang tak lagi bergantung pada bebas dari beban, melainkan pada keberanian untuk terus melangkah berjalan meski hidup tak selalu berpihak kepadanya.",
+            + "<br><br>si kecil itu yang sekarang telah berubah menjadi si dewasa mulai menyadari bahwa kedewasaan tak seindah seperti apa yang dulu ia bayangkan, bahkan tak sedikit pun ia pernah terbayangkan bahwa ternyata realita dewasa semengecewakan itu. terdapat banyak sekali hal-hal yang harus ia tanggung sendiri, tanpa tempat mengadu seperti saat ia masih kecil dulu. si dewasa mulai merasakan bahwa setiap keputusan membawa konsekuensinya tersendiri, setiap langkah menuntut keberanian yang terkadang tak ia miliki, dan setiap hari dipenuhi dengan tuntutan yang tak sedikit pun memberikan ruang baginya untuk sekadar bernafas lega. dalam keheningan yang sering muncul di sela-sela kehektikan dunia, ia akhirnya benar-benar memahami bahwa menjadi dewasa bukanlah suatu pencapaian yang manis, melainkan perjalanan panjang yang mengajarkannya tentang ketabahan - sesuatu yang tak pernah ia bayangkan pada saat dahulu ketika ia mengidam-idamkan kebebasan tanpa batas.<br><br>namun meski begitu, satu yang ia sadari, bahwa seberapa berat dan kerasnya hidup, ia harus terus tetap melangkah. dan di antara pahit yang harus ia telan, ia menemukan satu hal yang dulu ia tak pernah sadari, bahwa bertahan pun adalah bentuk keberanian, dan keberanian itulah yang membuatnya terus tumbuh, meski dunia tak lagi semanis seperti harapan masa kecilnya.<br><br>di tengah semua tuntutan dan tekanan yang terus datang silih berganti ke dalam hidupnya, ia sering kali merindukan masa kecilnya - masa ketika hidup terasa jauh lebih sederhana, ketika bahagia tidak harus dicari, dan ketika dunia masih tampak begitu hangat dan aman. ada saatnya ketika ia berharap untuk bisa kembali, meski hanya sejenak, merasakan lagi kepolosan yang dulu ia miliki tanpa sadar.<br><br>tapi pada akhirnya, si kecil yang telah menjadi si dewasa itu belajar bahwa meskipun masa kecil tak mungkin kembali, kenangan tentangnya tetap menjadi tempat ia beristirahat sejenak di dalam kepalanya. dari semua pahit dan manis yang ia temui, ia mulai memahami bahwa kedewasaan bukan tentang seberapa keras ia harus bertahan, melainkan seberapa lembut ia mampu menerima dirinya sendiri. dan walaupun kehidupan dewasa tak pernah seindah ekspektasi lamanya, ia tahu bahwa di setiap langkah yang kini ia ambil, ia sedang membangun versi baru dari kebahagiaan - kebahagiaan yang tak lagi bergantung pada bebas dari beban, melainkan pada keberanian untuk terus melangkah berjalan meski hidup tak selalu berpihak kepadanya.",
             date: "Nov 2025",
             category: "Life",
             type: "Dewasa",
@@ -483,6 +483,10 @@ class Portfolio {
             document.body.classList.toggle('modal-open', this.isNavOpen);
         });
 
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && this.isNavOpen) toggle.click();
+        });
+
         document.querySelectorAll('.nav-link').forEach(link => {
             link.addEventListener('click', () => {
                 if (this.isNavOpen) {
@@ -725,7 +729,7 @@ class Portfolio {
 
     getFallback(index) {
         const fallbacks = [
-            'images/HUMAN.avif',
+            'HUMAN.avif',
         ];
         return fallbacks[(index || 0) % fallbacks.length];
     }
@@ -741,8 +745,8 @@ class Portfolio {
         const fallback = this.getFallback(0);
         const hostedImages = item.images.filter(src => src.startsWith('http'));
         const allLocal     = item.images.every(src => !src.startsWith('http'));
-        const showBadge    = !allLocal && hostedImages.length > 1;
-        const badgeCount   = hostedImages.length;
+        const showBadge    = item.images.length > 1;
+        const badgeCount   = item.images.length;
 
         el.innerHTML = `
             <div class="item-image-container">
@@ -941,7 +945,7 @@ class Portfolio {
         let cat = '';
         if (portfolioData.eloquentia.includes(this.currentItem))          cat = 'eloquentia';
         else if (portfolioData.lucentia.includes(this.currentItem)) cat = 'lucentia';
-        if (!cat) return;
+        if (!cat || this._navBusy) return;
 
         const items = portfolioData[cat];
         const idx   = items.indexOf(this.currentItem);
@@ -952,7 +956,9 @@ class Portfolio {
             content.style.transition = 'transform 0.25s ease, opacity 0.25s';
             content.style.transform = `translateX(${dir > 0 ? '-40px' : '40px'})`;
             content.style.opacity = '0';
+            this._navBusy = true;
             setTimeout(() => {
+                this._navBusy = false;
                 this.openModal(items[next]);
                 content.style.transform = `translateX(${dir > 0 ? '40px' : '-40px'})`;
                 requestAnimationFrame(() => {
@@ -1085,6 +1091,7 @@ class Portfolio {
         document.addEventListener('keydown', e => {
             const modal = document.getElementById('detailModal');
             if (!modal?.classList.contains('active')) return;
+            if (document.body.classList.contains('lb-open') || document.body.classList.contains('pal-open')) return;
             if (e.key === 'Escape')     this.closeModal();
             if (e.key === 'ArrowLeft')  this.navigateModal(-1);
             if (e.key === 'ArrowRight') this.navigateModal(1);
@@ -1569,7 +1576,7 @@ document.addEventListener('DOMContentLoaded', () => {
         cta: !lowEnd && !reducedMotion
     };
 })();
-window.KM_BUILD = '2026-11-22a';
+window.KM_BUILD = '2026-11-22b';
 (() => {
     const q = new URLSearchParams(location.search);
     (q.get('fx') || '').split(',').forEach(t => { if (t[0] === '-' && t.slice(1) in KM_FX) KM_FX[t.slice(1)] = false; });
