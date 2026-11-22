@@ -1,3 +1,11 @@
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300; font-display: swap; src: url('fonts/cormorant-garamond-latin-300-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url('fonts/cormorant-garamond-latin-300-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 400; font-display: swap; src: url('fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 300; font-display: swap; src: url('fonts/dm-mono-latin-300-normal.woff2') format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/dm-mono-latin-400-normal.woff2') format('woff2'); }
+
 :root {
     --bg: #080808;
     --bg-2: #0f0f0f;
@@ -1436,4 +1444,31 @@ body.modal-open .orb, body.lb-open .orb, body.pal-open .orb { animation-play-sta
     .noise-overlay { display: none !important; }
     .ambient-orbs { opacity: 0.45; }
     .item-image, .modal-gallery-item img { filter: none; }
+}
+
+
+/* ===== Additions: skip link, readability, related pieces, print ===== */
+.skip-link { position: fixed; top: 0.75rem; left: 0.75rem; z-index: 100000; padding: 0.7rem 1.1rem; background: var(--accent); color: #080808; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-decoration: none; transform: translateY(-200%); transition: transform 0.25s var(--ease-expo); }
+.skip-link:focus { transform: none; outline: 2px solid var(--white); outline-offset: 2px; }
+#main:focus { outline: none; }
+.noscript-index { position: relative; z-index: 5; padding: 6rem 1.5rem 2rem; max-width: 40rem; margin: 0 auto; font-family: Georgia, serif; color: #c8b89a; line-height: 1.8; }
+.noscript-index ul { padding-left: 1.2rem; }
+.noscript-index a { color: inherit; }
+.section-subtitle, .about-text, .hero-subtitle, .modal-description p, .eloquentia-entry p { text-wrap: pretty; }
+.section-title, .modal-title, .about-quote blockquote { text-wrap: balance; }
+.modal-body.eloquentia-modal .modal-description p { max-width: 68ch; hyphens: auto; -webkit-hyphens: auto; }
+.modal-related { margin-top: 1.5rem; display: flex; flex-direction: column; }
+.modal-related[hidden] { display: none; }
+.modal-related-title { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray-a); padding-bottom: 0.6rem; }
+.modal-related-item { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.7rem 0; border-top: 1px solid var(--white-ghost); color: var(--white-dim); transition: color var(--t-fast), padding-left var(--t-fast); }
+.modal-related-item:hover, .modal-related-item:focus-visible { color: var(--accent); padding-left: 0.4rem; }
+.modal-related-item:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.modal-related-name { font-family: var(--font-display); font-size: 1.05rem; line-height: 1.3; }
+.modal-related-date { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.08em; color: var(--gray-a); white-space: nowrap; }
+@media print {
+    .loader, .cursor, .noise-overlay, .ambient-orbs, .audio-player, .theme-toggle, .back-to-top, .header, .hero-canvas, .marquee, .category-nav, .search-fab, .skip-link, .modal-nav-row, .modal-related, .modal-close, .modal-backdrop, .modal-progress, .km-toast { display: none !important; }
+    html, body { background: #fff !important; color: #000 !important; }
+    .modal { position: static !important; overflow: visible !important; }
+    .modal-body, .modal-content, .modal-info-panel { position: static !important; display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; }
+    .modal-description, .modal-description p, .modal-title, .meta-value, .meta-label { color: #000 !important; max-height: none !important; overflow: visible !important; }
 }

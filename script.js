@@ -204,7 +204,7 @@ class Portfolio {
         this.audio.loop = true;
         this.isAudioPlaying = false;
         let saved = null; try { saved = localStorage.getItem('km-theme'); } catch (e) {}
-        this.isDark = saved ? saved === 'dark' : true;
+        this.isDark = saved ? saved === 'dark' : !matchMedia('(prefers-color-scheme: light)').matches;
         this.finePointer = matchMedia('(any-hover: hover) and (any-pointer: fine)').matches;
         this._pushed = false;
         this._lastFocus = null;
@@ -229,6 +229,7 @@ class Portfolio {
         this.idle(() => this.setupCanvas());
         this.setupClock();
         this.initGalleries();
+        this.syncCounts();
         this.setupIntersectionObservers();
         this.setupEventListeners();
         this.setupAudio();
@@ -252,6 +253,29 @@ class Portfolio {
         });
     }
 
+    syncCounts() {
+        const pad = n => String(n).padStart(2, '0');
+        const el = portfolioData.eloquentia.length, lu = portfolioData.lucentia.length, all = el + lu;
+        const set = (sel, txt) => { const n = document.querySelector(sel); if (n) n.textContent = txt; };
+        set('.hero-count em', all);
+        set('.stat-item:first-child .stat-num', all);
+        const counts = { all, eloquentia: el, lucentia: lu };
+        document.querySelectorAll('.category-btn').forEach(b => {
+            const n = counts[b.dataset.category];
+            const c = b.querySelector('.btn-count');
+            if (n == null || !c) return;
+            c.textContent = pad(n);
+            c.setAttribute('aria-label', n + (n === 1 ? ' item' : ' items'));
+        });
+        const idx = document.querySelectorAll('.hero-index-item span');
+        if (idx[0]) idx[0].textContent = pad(el);
+        if (idx[1]) idx[1].textContent = pad(lu);
+    }
+
+    hasSeen() {
+        try { return sessionStorage.getItem('km-seen') === '1'; } catch (e) { return false; }
+    }
+
     setVhVariable() {
         const vh = window.innerHeight * 0.01;
         document.documentElement.style.setProperty('--vh', `${vh}px`);
@@ -264,18 +288,21 @@ class Portfolio {
         const text    = document.getElementById('loaderText');
 
         const phases = ['INITIALIZING ARCHIVE', 'LOADING ASSETS', 'PREPARING GALLERY', 'READY'];
+        const seen = this.hasSeen();
         let progress = 0;
         let phase = 0;
 
         const tick = () => {
-            progress += Math.random() * 18 + 4;
+            progress += seen ? 45 : Math.random() * 18 + 4;
             if (progress >= 100) {
                 progress = 100;
                 clearInterval(interval);
-                const fonts = document.fonts && document.fonts.ready
-                    ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))])
-                    : Promise.resolve();
+                const fontsP = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+                const loadP = document.readyState === 'complete' ? Promise.resolve()
+                    : new Promise(r => addEventListener('load', r, { once: true }));
+                const fonts = Promise.race([Promise.all([fontsP, loadP]), new Promise(r => setTimeout(r, seen ? 600 : 3000))]);
                 setTimeout(() => fonts.then(() => {
+                    try { sessionStorage.setItem('km-seen', '1'); } catch (e) {}
                     loader.classList.add('hidden');
                     setTimeout(() => this.startHeroAnimations(), 380);
                 }), 600);
@@ -639,7 +666,7 @@ class Portfolio {
         const it = this.allItems.find(i => i.id === decodeURIComponent(hit[1]));
         if (!it) return;
         history.replaceState(null, '', location.pathname + location.search);
-        setTimeout(() => this.openModal(it), 2600);
+        setTimeout(() => this.openModal(it), this.hasSeen() ? 1500 : 2600);
     }
 
     _vtOK() {
@@ -732,7 +759,7 @@ class Portfolio {
 
     getFallback(index) {
         const fallbacks = [
-            'HUMAN.avif',
+            'data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%204%205%27%3E%3Crect%20width=%274%27%20height=%275%27%20fill=%27%23161616%27/%3E%3C/svg%3E',
         ];
         return fallbacks[(index || 0) % fallbacks.length];
     }
@@ -756,7 +783,7 @@ class Portfolio {
                 <img
                     class="item-image"
                     src="${imgSrc}"
-                    alt="${item.title}"
+                    alt="${item.alt || item.title}"
                     loading="lazy"
                     decoding="async"
                     ${isLocal ? `onerror="this.onerror=null;this.src='${fallback}'"` : ''}
@@ -803,6 +830,32 @@ class Portfolio {
     document.querySelectorAll('.gallery-item').forEach(el => itemObs.observe(el));
     }
     
+    renderRelated(item, isWriting) {
+        const box = document.getElementById('modalRelated');
+        if (!box) return;
+        const pool = (isWriting ? portfolioData.eloquentia : portfolioData.lucentia).filter(i => i !== item);
+        const same = pool.filter(i => i.category === item.category);
+        const rest = pool.filter(i => i.category !== item.category);
+        const picks = [...same, ...rest].slice(0, isWriting ? 3 : 2);
+        box.textContent = '';
+        if (!picks.length) { box.hidden = true; return; }
+        box.hidden = false;
+        const h = document.createElement('div');
+        h.className = 'modal-related-title';
+        h.textContent = isWriting ? 'Keep reading' : 'More to see';
+        box.appendChild(h);
+        picks.forEach(p => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'modal-related-item';
+            const t = document.createElement('span'); t.className = 'modal-related-name'; t.textContent = p.title;
+            const d = document.createElement('span'); d.className = 'modal-related-date'; d.textContent = p.date;
+            b.append(t, d);
+            b.addEventListener('click', () => this.openModal(p));
+            box.appendChild(b);
+        });
+    }
+
     openModal(item) {
         this.currentItem = item;
 
@@ -824,7 +877,7 @@ class Portfolio {
                     modalImage.src = this.getFallback(0);
                 };
             }
-            modalImage.alt = item.title;
+            modalImage.alt = item.alt || item.title;
 
             const gallery = document.getElementById('modalGallery');
             gallery.innerHTML = '';
@@ -844,7 +897,7 @@ class Portfolio {
                 const isL = !src.startsWith('http');
                 const fbThumb = this.getFallback(i);
                 const fbMain  = this.getFallback(i);
-                thumb.innerHTML = `<img src="${src}" alt="${item.title} — Photo ${i + 1}" loading="lazy" decoding="async" fetchpriority="low" ${isL ? `onerror="this.onerror=null;this.src='${fbThumb}'"` : ''}>`;
+                thumb.innerHTML = `<img src="${src}" alt="${item.alt || item.title} — Photo ${i + 1}" loading="lazy" decoding="async" fetchpriority="low" ${isL ? `onerror="this.onerror=null;this.src='${fbThumb}'"` : ''}>`;
                 thumb.addEventListener('click', () => {
                     const mainImg = document.getElementById('modalImage');
                     mainImg.src = src;
@@ -878,6 +931,7 @@ class Portfolio {
         const mins = Math.max(1, Math.round(item.description.replace(/<[^>]+>/g, ' ').split(/\s+/).length / 200));
         document.getElementById('modalType').textContent = isWriting ? `${item.type}, ${mins} min read` : item.type;
         document.getElementById('modalId').textContent = item.id;
+        this.renderRelated(item, isWriting);
 
         if (!modal.classList.contains('active')) {
             this._lastFocus = document.activeElement;
@@ -983,36 +1037,34 @@ class Portfolio {
     }
 
     setupAudio() {
-        const playBtn   = document.getElementById('playBtn');
-        const pauseBtn  = document.getElementById('pauseBtn');
+        const btn       = document.getElementById('playBtn');
         const volumeBtn = document.getElementById('volumeBtn');
         const player    = document.getElementById('audioPlayer');
+        if (!btn) return;
 
-        playBtn?.addEventListener('click', () => {
-            this.audio.play().then(() => {
-                this.isAudioPlaying = true;
-                playBtn.style.display = 'none';
-                if (pauseBtn) pauseBtn.style.display = '';
-                player?.classList.add('audio-playing');
-            }).catch(() => {});
-        });
+        const setPlaying = on => {
+            this.isAudioPlaying = on;
+            btn.innerHTML = svgIcon(on ? 'pause' : 'play');
+            btn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
+            btn.setAttribute('aria-pressed', String(on));
+            player?.classList.toggle('audio-playing', on);
+        };
+        setPlaying(false);
 
-        pauseBtn?.addEventListener('click', () => {
-            this.audio.pause();
-            this.isAudioPlaying = false;
-            if (pauseBtn) pauseBtn.style.display = 'none';
-            playBtn.style.display = '';
-            player?.classList.remove('audio-playing');
+        btn.addEventListener('click', () => {
+            if (this.isAudioPlaying) { this.audio.pause(); setPlaying(false); return; }
+            const p = this.audio.play();
+            if (p && p.then) p.then(() => setPlaying(true)).catch(() => { setPlaying(false); this.toast('Audio unavailable'); });
+            else setPlaying(true);
         });
+        this.audio.addEventListener('error', () => setPlaying(false));
 
         volumeBtn?.addEventListener('click', () => {
-            if (this.audio.volume > 0) {
-                this.audio.volume = 0;
-                volumeBtn.innerHTML = svgIcon('volume-mute');
-            } else {
-                this.audio.volume = 0.25;
-                volumeBtn.innerHTML = svgIcon('volume-up');
-            }
+            const mute = this.audio.volume > 0;
+            this.audio.volume = mute ? 0 : 0.25;
+            volumeBtn.innerHTML = svgIcon(mute ? 'volume-mute' : 'volume-up');
+            volumeBtn.setAttribute('aria-pressed', String(mute));
+            volumeBtn.setAttribute('aria-label', mute ? 'Unmute music' : 'Mute music');
         });
     }
 
@@ -1801,3 +1853,7 @@ window.KM_BUILD = '2026-11-23b';
     document.addEventListener('error', e => { const t = e.target; if (t && t.classList && t.classList.contains('item-image')) ready(t, 'is-error'); }, true);
     setTimeout(() => document.querySelectorAll('.item-image:not(.is-loaded)').forEach(i => ready(i)), 9000);
 })();
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}

@@ -10,13 +10,28 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="KM's Archive">
     <meta property="og:description" content="Written and visual pieces by Khaerul on love, life and memory.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&display=swap"></noscript>
-    <link rel="stylesheet" href="style.css">
+    <link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-latin-300-normal.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="fonts/dm-mono-latin-400-normal.woff2" crossorigin>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <meta name="color-scheme" content="dark light">
+    <meta name="author" content="Khaerul">
+    <meta property="og:site_name" content="KM's Archive">
+    <meta property="og:locale" content="en">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="KM's Archive: written and visual pieces on love, life and memory">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="KM's Archive">
+    <meta name="twitter:description" content="Written and visual pieces by Khaerul on love, life and memory.">
+    <meta property="og:image" content="og-image.png">
+    <meta name="twitter:image" content="og-image.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"KM's Archive","description":"Written and visual pieces by Khaerul on love, life and memory.","inLanguage":"en","author":{"@type":"Person","name":"Khaerul"}}</script>
+    <link rel="stylesheet" href="style_min.css?v=7da592d1">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="cursor" id="cursor" aria-hidden="true">
         <div class="cursor-dot"></div>
         <div class="cursor-ring"></div>
@@ -49,10 +64,9 @@
         <div class="audio-visualizer" id="audioViz" aria-hidden="true">
             <span></span><span></span><span></span><span></span><span></span>
         </div>
-        <button class="audio-btn" id="playBtn" aria-label="Play music"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon fill="currentColor" points="7 4 20 12 7 20"/></svg></button>
-        <button class="audio-btn" id="pauseBtn" style="display:none;" aria-label="Pause music"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect fill="currentColor" x="6" y="4" width="4" height="16"/><rect fill="currentColor" x="14" y="4" width="4" height="16"/></svg></button>
+        <button class="audio-btn" id="playBtn" aria-label="Play music" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon fill="currentColor" points="7 4 20 12 7 20"/></svg></button>
         <span class="audio-track">Soldier, Poet, King</span>
-        <button class="audio-btn" id="volumeBtn" aria-label="Toggle volume"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>
+        <button class="audio-btn" id="volumeBtn" aria-label="Mute music" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>
     </div>
 
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme">
@@ -81,9 +95,14 @@
         <div class="header-time" id="headerTime" aria-live="off"></div>
     </header>
 
-    <noscript><p style="position:relative;z-index:5;padding:6rem 1.5rem 0;text-align:center;font-family:Georgia,serif;color:#c8b89a">KM's Archive needs JavaScript to display its pieces.</p></noscript>
+    <noscript>
+        <div class="noscript-index">
+            <p>The interactive archive needs JavaScript. Every piece is also available as a plain page:</p>
+            <h2>Eloquentia</h2><ul><li><a href="piece/wr-2023-001/">love is a verb</a> &mdash; Aug 2023</li><li><a href="piece/wr-2023-002/">making a playlist</a> &mdash; Sep 2023</li><li><a href="piece/wr-2023-003/">becoming the person i don't wanna be</a> &mdash; Sep 2023</li><li><a href="piece/wr-2023-004/">even if the mind forgets, the heart will always remember</a> &mdash; Sep 2023</li><li><a href="piece/wr-2023-005/">i'm the happiest person alive</a> &mdash; Sep 2023</li><li><a href="piece/wr-2023-006/">live every minute of it</a> &mdash; Oct 2023</li><li><a href="piece/wr-2025-007/">juara tiga</a> &mdash; Jun 2025</li><li><a href="piece/wr-2025-008/">(i love) you</a> &mdash; Jul 2025</li><li><a href="piece/wr-2025-009/">a curious journey called 'life'</a> &mdash; Aug 2025</li><li><a href="piece/wr-2025-010/">sebuah pena</a> &mdash; Nov 2025</li><li><a href="piece/wr-2025-011/">terpaksa dewasa</a> &mdash; Nov 2025</li></ul><h2>Lucentia</h2><ul><li><a href="piece/ph-2026-001/">Architectural Obscura</a> &mdash; April 2026</li><li><a href="piece/ph-2026-002/">Unconceptual Realities</a> &mdash; April 2026</li><li><a href="piece/ph-2026-003/">Nature's Essence</a> &mdash; April 2026</li><li><a href="piece/ph-2026-004/">Human Void</a> &mdash; April 2026</li></ul>
+        </div>
+    </noscript>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
     <section class="hero" id="home" aria-label="Hero">
         <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
         <div class="hero-content">
@@ -97,7 +116,7 @@
             </h1>
             <p class="hero-subtitle">Through the lens and pen of Khaerul, the chaos of existence finds its clarity. This collection is a deliberate exercise in the art of leaving out—preserving only what is essential for the heart to remember.</p>
             <div class="hero-cta">
-                <a href="#eloquentia" class="cta-btn"><span>Explore Piece</span></a>
+                <a href="#eloquentia" class="cta-btn"><span>Explore Pieces</span></a>
                 <span class="hero-count"><em>15</em> Pieces Archived</span>
             </div>
         </div>
@@ -126,7 +145,7 @@
                 <div class="category-label" aria-hidden="true">FILTER</div>
                 <div class="category-buttons" role="group" aria-label="Filter by category">
                     <button class="category-btn active" data-category="all">
-                        <span class="btn-text">All Piece</span>
+                        <span class="btn-text">All Pieces</span>
                         <span class="btn-count" aria-label="15 items">15</span>
                     </button>
                     <button class="category-btn" data-category="eloquentia">
@@ -169,7 +188,7 @@
         <div class="section-number" aria-hidden="true">03</div>
         <div class="container">
             <div class="section-header">
-                <div class="section-kicker">VISUAL PIECE (works in progress)</div>
+                <div class="section-kicker">VISUAL PIECES (work in progress)</div>
                 <h2 class="section-title">
                     <span class="section-title-line">Lucentia</span>
                     <span class="section-title-line section-title-outline">Archive</span>
@@ -205,12 +224,12 @@
             <div class="about-quote">
                 <div class="quote-mark" aria-hidden="true">"</div>
                 <blockquote>The mind forgets, but the heart will always remember. And what is the heart's memory but love itself?</blockquote>
-                <cite>Twan Eng Tan</cite>
+                <cite>Tan Twan Eng</cite>
             </div>
             <div class="about-stats">
                 <div class="stat-item">
                     <span class="stat-num">15</span>
-                    <span class="stat-label">Piece Archived</span>
+                    <span class="stat-label">Pieces Archived</span>
                 </div>
                 <div class="stat-item">
                     <span class="stat-num">2</span>
@@ -267,6 +286,7 @@
                             <span class="meta-value meta-mono" id="modalId"></span>
                         </div>
                     </div>
+                    <div class="modal-related" id="modalRelated" hidden></div>
                     <div class="modal-nav-row">
                         <button class="modal-nav-btn" id="modalPrev" aria-label="Previous item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Prev</button>
                         <button class="modal-nav-btn" id="modalNext" aria-label="Next item">Next <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
@@ -277,6 +297,6 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script_min.js?v=7da592d1" defer></script>
 </body>
 </html>
