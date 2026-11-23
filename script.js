@@ -240,6 +240,7 @@ class Portfolio {
         this.setupShare();
         this.setupModalProgress();
         this.openFromHash();
+        window.addEventListener('hashchange', () => this.openFromHash(true));
         this.idle(() => this.setupFx());
         if (this.finePointer) this.tickCursor();
 
@@ -660,13 +661,16 @@ class Portfolio {
         }, { passive: true });
     }
 
-    openFromHash() {
+    openFromHash(live) {
         const hit = location.hash.match(/^#piece-(.+)$/);
         if (!hit) return;
-        const it = this.allItems.find(i => i.id === decodeURIComponent(hit[1]));
+        let id = hit[1];
+        try { id = decodeURIComponent(id); } catch (e) {}
+        const it = this.allItems.find(i => i.id === id);
         if (!it) return;
+        if (live && document.getElementById('detailModal').classList.contains('active')) return;
         history.replaceState(null, '', location.pathname + location.search);
-        setTimeout(() => this.openModal(it), this.hasSeen() ? 1500 : 2600);
+        setTimeout(() => this.openModal(it), live ? 60 : (this.hasSeen() ? 1500 : 2600));
     }
 
     _vtOK() {

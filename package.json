@@ -1,6 +1,15 @@
 {
   "name": "km-archive",
   "private": true,
-  "scripts": { "build": "node build.mjs" },
-  "devDependencies": { "esbuild": "^0.25.0" }
+  "type": "module",
+  "scripts": {
+    "fonts": "node fonts.mjs",
+    "build": "node fonts.mjs && node build.mjs",
+    "serve": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "@fontsource/cormorant-garamond": "^5.2.0",
+    "@fontsource/dm-mono": "^5.2.0",
+    "esbuild": "^0.25.0"
+  }
 }
