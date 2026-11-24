@@ -10,7 +10,7 @@ Written (Eloquentia) and visual (Lucentia) pieces by Khaerul on love, life and m
 ```bash
 npm install
 npm run build                                   # no domain needed
-SITE_URL=https://your-domain.com npm run build  # also writes canonical URLs, sitemap.xml, feed.xml
+SITE_URL=https://kmarchive.vercel.app npm run build  # also writes canonical URLs, sitemap.xml, feed.xml
 ```
 Commit everything it generates, including `fonts/` and `piece/`, then publish the repo root (e.g. GitHub Pages).
 

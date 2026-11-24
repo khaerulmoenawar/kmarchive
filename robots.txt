@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://kmarchive.vercel.app/sitemap.xml

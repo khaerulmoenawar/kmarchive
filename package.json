@@ -4,8 +4,9 @@
   "type": "module",
   "scripts": {
     "fonts": "node fonts.mjs",
-    "build": "node fonts.mjs && node build.mjs",
-    "serve": "python3 -m http.server 8000"
+    "build": "node fonts.mjs && SITE_URL=https://kmarchive.vercel.app node build.mjs",
+    "serve": "python3 -m http.server 8000",
+    "build:local": "node fonts.mjs && node build.mjs"
   },
   "devDependencies": {
     "@fontsource/cormorant-garamond": "^5.2.0",
