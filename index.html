@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#080808">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23080808'/%3E%3Ctext%20x='32'%20y='43'%20text-anchor='middle'%20font-family='Cormorant%20Garamond,Georgia,serif'%20font-size='34'%20font-weight='500'%20fill='%23c8b89a'%3EKM%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#070706">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23070706'/%3E%3Ctext%20x='32'%20y='43'%20text-anchor='middle'%20font-family='Cormorant%20Garamond,Georgia,serif'%20font-size='34'%20font-weight='500'%20fill='%23cbb896'%3EKM%3C/text%3E%3C/svg%3E">
     <title>KM's Archive</title>
     <meta name="description" content="KM's Archive: written and visual pieces by Khaerul on love, life and memory.">
     <meta property="og:type" content="website">
@@ -31,7 +31,7 @@
     <meta property="og:image" content="https://kmarchive.vercel.app/og-image.png">
     <meta name="twitter:image" content="https://kmarchive.vercel.app/og-image.png">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"KM's Archive","description":"Written and visual pieces by Khaerul on love, life and memory.","inLanguage":"en","author":{"@type":"Person","name":"Khaerul"},"url":"https://kmarchive.vercel.app/"}</script>
-    <link rel="stylesheet" href="style_min.css?v=df28751a">
+    <link rel="stylesheet" href="style_min.css?v=45f3b4e2">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -49,6 +49,7 @@
             </div>
             <div class="loader-text" id="loaderText">INITIALIZING ARCHIVE</div>
             <div class="loader-count" id="loaderCount">000</div>
+            <div class="loader-skip" aria-hidden="true">CLICK OR PRESS ANY KEY TO ENTER</div>
         </div>
         <div class="loader-corners" aria-hidden="true">
             <span></span><span></span><span></span><span></span>
@@ -69,14 +70,18 @@
         </div>
         <button class="audio-btn" id="playBtn" aria-label="Play music" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon fill="currentColor" points="7 4 20 12 7 20"/></svg></button>
         <span class="audio-track">Soldier, Poet, King</span>
+        <span class="audio-time" id="audioTime" aria-hidden="true">0:00</span>
         <button class="audio-btn" id="volumeBtn" aria-label="Mute music" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>
+        <div class="audio-progress" id="audioProgress" role="slider" aria-label="Audio progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="audio-progress-fill" id="audioProgressFill"></div>
+        </div>
     </div>
 
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme (T)">
         <svg class="ico theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
     </button>
 
-    <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
     </a>
 
@@ -89,10 +94,10 @@
         </a>
         <nav class="nav" id="mainNav" role="navigation" aria-label="Main navigation">
             <div class="nav-links">
-                <a href="#home"        class="nav-link active" data-index="01">Home</a>
-                <a href="#eloquentia"     class="nav-link"        data-index="02">Eloquentia</a>
-                <a href="#lucentia" class="nav-link"        data-index="03">Lucentia</a>
-                <a href="#about"       class="nav-link"        data-index="04">About</a>
+                <a href="#home"       class="nav-link active" data-index="01">Home</a>
+                <a href="#eloquentia" class="nav-link"        data-index="02">Eloquentia</a>
+                <a href="#lucentia"   class="nav-link"        data-index="03">Lucentia</a>
+                <a href="#about"      class="nav-link"        data-index="04">About</a>
             </div>
         </nav>
         <div class="header-time" id="headerTime" aria-live="off"></div>
@@ -129,9 +134,9 @@
             </div>
             <span>SCROLL</span>
         </div>
-        <div class="hero-index" aria-hidden="true">
-            <div class="hero-index-item">Eloquentia <span>11</span></div>
-            <div class="hero-index-item">Lucentia <span>04</span></div>
+        <div class="hero-index" aria-label="Collection index">
+            <a href="#eloquentia" class="hero-index-item" data-jump="eloquentia">Eloquentia <span>11</span></a>
+            <a href="#lucentia"   class="hero-index-item" data-jump="lucentia">Lucentia <span>04</span></a>
         </div>
     </section>
 
@@ -146,16 +151,17 @@
         <div class="container">
             <div class="category-row">
                 <div class="category-label" aria-hidden="true">FILTER</div>
-                <div class="category-buttons" role="group" aria-label="Filter by category">
-                    <button class="category-btn active" data-category="all">
+                <div class="category-buttons" id="categoryButtons" role="group" aria-label="Filter by category">
+                    <span class="category-pill" id="categoryPill" aria-hidden="true"></span>
+                    <button type="button" class="category-btn active" data-category="all">
                         <span class="btn-text">All Pieces</span>
                         <span class="btn-count" aria-label="15 items">15</span>
                     </button>
-                    <button class="category-btn" data-category="eloquentia">
+                    <button type="button" class="category-btn" data-category="eloquentia">
                         <span class="btn-text">Eloquentia</span>
                         <span class="btn-count" aria-label="11 items">11</span>
                     </button>
-                    <button class="category-btn" data-category="lucentia">
+                    <button type="button" class="category-btn" data-category="lucentia">
                         <span class="btn-text">Lucentia</span>
                         <span class="btn-count" aria-label="4 items">04</span>
                     </button>
@@ -163,16 +169,21 @@
                 <div class="category-sort">
                     <span class="sort-label" id="sort-label">SORT</span>
                     <select class="filter-select" id="sortSelect" aria-labelledby="sort-label">
-                        <option value="date">Date</option>
-                        <option value="title">Title</option>
-                        <option value="featured">Featured</option>
+                        <option value="date-desc">Newest</option>
+                        <option value="date-asc">Oldest</option>
+                        <option value="title">Title A–Z</option>
+                        <option value="length">Length</option>
                     </select>
+                    <button type="button" class="category-search-btn" id="barSearchBtn" aria-label="Search archive (press /)">
+                        <span>Search</span><kbd>/</kbd>
+                    </button>
                 </div>
             </div>
+            <div class="subfilter-row" id="subfilterRow" role="group" aria-label="Filter by theme"></div>
         </div>
     </div>
 
-    <section class="gallery-section" id="eloquentia" aria-label="Eloquentia archive">
+    <section class="gallery-section" id="eloquentia" data-filterable aria-label="Eloquentia archive">
         <div class="section-number" aria-hidden="true">02</div>
         <div class="container">
             <div class="section-header">
@@ -187,7 +198,7 @@
         </div>
     </section>
 
-    <section class="gallery-section" id="lucentia" aria-label="Lucentia archive">
+    <section class="gallery-section" id="lucentia" data-filterable aria-label="Lucentia archive">
         <div class="section-number" aria-hidden="true">03</div>
         <div class="container">
             <div class="section-header">
@@ -246,11 +257,32 @@
         </div>
     </section>
 
+    <footer class="archive-footer" aria-label="Archive colophon">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="footer-mark">KM <span>/</span> ARCHIVE</div>
+                <p class="footer-note">Written &amp; visual fragments on love, life, and memory by Khaerul.</p>
+            </div>
+            <div class="footer-shortcuts" aria-label="Keyboard shortcuts">
+                <span><kbd>/</kbd> Search</span>
+                <span><kbd>T</kbd> Theme</span>
+                <span><kbd>M</kbd> Music</span>
+                <span><kbd>R</kbd> Random</span>
+            </div>
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="#eloquentia">Eloquentia</a>
+                <a href="#lucentia">Lucentia</a>
+                <a href="feed.xml">RSS</a>
+                <a href="#home">Top ↑</a>
+            </nav>
+        </div>
+    </footer>
+
     </main>
 
     <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-backdrop" id="modalBackdrop"></div>
-        <button class="modal-close" id="modalClose" aria-label="Close">
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close">
             <span></span><span></span>
         </button>
         <div class="modal-content">
@@ -259,11 +291,26 @@
                     <div class="modal-image-wrap">
                         <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" class="modal-image" id="modalImage">
                         <div class="modal-image-overlay" aria-hidden="true"></div>
+                        <button type="button" class="stage-nav stage-prev" id="stagePrev" aria-label="Previous photo">‹</button>
+                        <button type="button" class="stage-nav stage-next" id="stageNext" aria-label="Next photo">›</button>
+                        <div class="stage-hud" id="stageHud">
+                            <span id="stageCounter">01 / 01</span>
+                            <span class="stage-expand-hint">Click to expand</span>
+                        </div>
                     </div>
                     <div class="modal-gallery" id="modalGallery" role="list" aria-label="Image gallery"></div>
                 </div>
                 <div class="modal-info-panel">
                     <div class="modal-category-badge" id="modalCategory"></div>
+                    <div class="reading-toolbar" id="readingToolbar" hidden>
+                        <div class="rt-group" role="group" aria-label="Text size">
+                            <button type="button" class="rt-btn" data-rt="font-dec" aria-label="Decrease text size">A−</button>
+                            <button type="button" class="rt-btn" data-rt="font-inc" aria-label="Increase text size">A+</button>
+                        </div>
+                        <button type="button" class="rt-btn" data-rt="columns" aria-pressed="false">Single Col</button>
+                        <button type="button" class="rt-btn" data-rt="zen" aria-pressed="false">Focus</button>
+                        <button type="button" class="rt-btn" data-rt="print" aria-label="Print piece">Print</button>
+                    </div>
                     <h2 class="modal-title" id="modalTitle"></h2>
                     <div class="modal-description" id="modalDescription"></div>
                     <div class="modal-divider" aria-hidden="true"></div>
@@ -291,8 +338,8 @@
                     </div>
                     <div class="modal-related" id="modalRelated" hidden></div>
                     <div class="modal-nav-row">
-                        <button class="modal-nav-btn" id="modalPrev" aria-label="Previous item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Prev</button>
-                        <button class="modal-nav-btn" id="modalNext" aria-label="Next item">Next <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                        <button type="button" class="modal-nav-btn" id="modalPrev" aria-label="Previous item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Prev</button>
+                        <button type="button" class="modal-nav-btn" id="modalNext" aria-label="Next item">Next <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
                     </div>
                     <p class="modal-swipe-hint">← swipe to navigate →</p>
                 </div>
@@ -300,6 +347,6 @@
         </div>
     </div>
 
-    <script src="script_min.js?v=df28751a" defer></script>
+    <script src="script_min.js?v=45f3b4e2" defer></script>
 </body>
 </html>

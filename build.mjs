@@ -37,8 +37,8 @@ const noscript = `<h2>Eloquentia</h2><ul>${data.eloquentia.map(li).join('')}</ul
 write('index.html', read('index.src.html').replace('{{URL_TAGS}}', urlTags).replace('{{JSONLD}}', jsonLd(site)).replace('{{NOSCRIPT_LIST}}', noscript).replace(/\{\{V\}\}/g, V));
 
 // ---- per-piece pages
-const pageCss = `:root{--bg:#080808;--fg:#f5f5f0;--dim:rgba(245,245,240,.72);--acc:#c8b89a;--line:rgba(245,245,240,.12)}
-@media (prefers-color-scheme:light){:root{--bg:#f5f5f0;--fg:#161616;--dim:rgba(22,22,22,.74);--acc:#7a6a4c;--line:rgba(22,22,22,.14)}}
+const pageCss = `:root{--bg:#070706;--fg:#f5f3ed;--dim:rgba(245,243,237,.74);--acc:#cbb896;--line:rgba(245,245,240,.12)}
+@media (prefers-color-scheme:light){:root{--bg:#f4f1ea;--fg:#141311;--dim:rgba(20,19,17,.74);--acc:#7d5e34;--line:rgba(22,22,22,.14)}}
 @font-face{font-family:'Cormorant Garamond';font-weight:300;font-style:normal;font-display:swap;src:url(../../fonts/cormorant-garamond-latin-300-normal.woff2) format('woff2')}
 @font-face{font-family:'Cormorant Garamond';font-weight:400;font-style:normal;font-display:swap;src:url(../../fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'DM Mono';font-weight:400;font-style:normal;font-display:swap;src:url(../../fonts/dm-mono-latin-400-normal.woff2) format('woff2')}
@@ -84,7 +84,7 @@ for (const [idx, i] of items.entries()) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#070706">
 <title>${esc(i.title)} — KM's Archive</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="author" content="Khaerul">
@@ -132,7 +132,7 @@ a{display:inline-block;padding:.85rem 1.5rem;border:1px solid #c8b89a;color:#c8b
 `);
 
 // ---- manifest
-write('manifest.webmanifest', JSON.stringify({ id: './', name: "KM's Archive", short_name: 'KM Archive', description: 'Written and visual pieces by Khaerul on love, life and memory.', start_url: './', scope: './', display: 'standalone', background_color: '#080808', theme_color: '#080808', icons: [
+write('manifest.webmanifest', JSON.stringify({ id: './', name: "KM's Archive", short_name: 'KM Archive', description: 'Written and visual pieces by Khaerul on love, life and memory.', start_url: './', scope: './', display: 'standalone', background_color: '#070706', theme_color: '#070706', icons: [
   { src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }, null, 2));
 
 // ---- robots / sitemap / feed
