@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#080807">
     <meta name="color-scheme" content="dark light">
-    <title>KM's Archive — Written &amp; Visual Works by Khaerul</title>
+    <title>KM's Archive</title>
     <meta name="description" content="KM's Archive: curated written (Eloquentia) and visual (Lucentia) pieces by Khaerul on love, life, and memory.">
     <meta name="author" content="Khaerul">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23080807'/%3E%3Ctext%20x='32'%20y='43'%20text-anchor='middle'%20font-family='Cormorant%20Garamond,Georgia,serif'%20font-size='34'%20font-weight='500'%20fill='%23cbb68e'%3EKM%3C/text%3E%3C/svg%3E">
@@ -48,14 +48,12 @@
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Custom Editorial Cursor (desktop fine-pointer only) -->
     <div class="cursor" id="cursor" aria-hidden="true">
         <div class="cursor-dot"></div>
         <div class="cursor-ring"></div>
         <div class="cursor-label" id="cursorLabel"></div>
     </div>
 
-    <!-- Fast Architectural Entry Curtain -->
     <div class="loader" id="loader" role="status" aria-label="Loading archive">
         <div class="loader-inner">
             <div class="loader-logo">KM'S ARCHIVE</div>
@@ -73,14 +71,12 @@
         </div>
     </div>
 
-    <!-- Subtle Archival Paper Grain & Warm Atmospheric Depth -->
     <div class="noise-overlay" aria-hidden="true"></div>
     <div class="ambient-atmosphere" aria-hidden="true">
         <div class="atmo-wash atmo-wash-1"></div>
         <div class="atmo-wash atmo-wash-2"></div>
     </div>
 
-    <!-- Architectural Fixed Header with Unified Utility Cluster -->
     <header class="header" id="header">
         <div class="header-progress" id="headerProgress" aria-hidden="true"></div>
         <a href="#home" class="logo" id="brandLogo" aria-label="KM Archive home">
@@ -128,7 +124,6 @@
     </noscript>
 
     <main id="main" tabindex="-1">
-        <!-- Monumental Asymmetric Exhibition Hero -->
         <section class="hero" id="home" aria-label="Introduction">
             <div class="container hero-grid">
                 <div class="hero-content">
@@ -157,7 +152,6 @@
                     </div>
                 </div>
 
-                <!-- Curated Exhibition Plate Showcase (Real Lucentia Photography) -->
                 <div class="hero-stage" id="heroStage">
                     <div class="hero-plate" id="heroPlate" role="button" tabindex="0" aria-label="Open featured photographic series">
                         <div class="plate-corners" aria-hidden="true">
@@ -206,7 +200,6 @@
             </div>
         </section>
 
-        <!-- Editorial Typographic Marquee -->
         <div class="marquee" aria-hidden="true">
             <div class="marquee-track">
                 <div class="marquee-group">
@@ -218,9 +211,7 @@
             </div>
         </div>
 
-        <!-- Archive Wings Wrapper (keeps sticky filter bar scoped cleanly to Eloquentia & Lucentia) -->
         <div class="archive-wings" id="archiveWings">
-            <!-- Flush-Docked Archival Filter & Index Bar -->
             <div class="category-nav" id="categoryNav" role="region" aria-label="Archive filters and sorting">
                 <div class="container">
                     <div class="category-row">
@@ -262,7 +253,6 @@
                 </div>
             </div>
 
-            <!-- Empty State (shown only when Saved or filter returns zero results) -->
             <section class="archive-empty" id="archiveEmpty" hidden aria-live="polite">
                 <div class="container">
                     <div class="empty-card">
@@ -274,7 +264,6 @@
                 </div>
             </section>
 
-            <!-- Wing I: Eloquentia (Written Works) -->
             <section class="gallery-section" id="eloquentia" data-filterable aria-label="Eloquentia written archive">
                 <div class="container">
                     <div class="section-header">
@@ -293,7 +282,6 @@
                 </div>
             </section>
 
-            <!-- Wing II: Lucentia (Visual Photography) -->
             <section class="gallery-section" id="lucentia" data-filterable aria-label="Lucentia visual archive">
                 <div class="container">
                     <div class="section-header section-header-split">
@@ -326,7 +314,6 @@
             </section>
         </div>
 
-        <!-- Wing III: About & Philosophy -->
         <section class="gallery-section about-section" id="about" aria-label="About the archive">
             <div class="container">
                 <div class="section-header">
@@ -390,7 +377,6 @@
             </div>
         </section>
 
-        <!-- Archival Colophon Footer -->
         <footer class="archive-footer" aria-label="Archive colophon">
             <div class="container footer-grid">
                 <div class="footer-brand">
@@ -408,14 +394,12 @@
                     <a href="#eloquentia">Eloquentia</a>
                     <a href="#lucentia">Lucentia</a>
                     <a href="#about">About</a>
-                    <a href="feed.xml">RSS</a>
                     <a href="#home">Top ↑</a>
                 </nav>
             </div>
         </footer>
     </main>
 
-    <!-- Bottom-Right Ambient Utility Dock (Collapsible Audio + Progress Back-to-Top) -->
     <div class="corner-dock" id="cornerDock">
         <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
             <svg class="btt-ring" viewBox="0 0 40 40" aria-hidden="true">
@@ -448,11 +432,9 @@
         </div>
     </div>
 
-    <!-- Zero-Bleed Reading Suite & Darkroom Exhibition Modal -->
     <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
         <div class="modal-backdrop" id="modalBackdrop"></div>
         <div class="modal-shell" id="modalShell">
-            <!-- Sticky Top Bar inside Modal -->
             <div class="modal-topbar" id="modalTopbar">
                 <div class="modal-progress-track" aria-hidden="true">
                     <div class="modal-progress" id="modalProgress"></div>
@@ -487,7 +469,6 @@
 
             <div class="modal-content" id="modalContent">
                 <div class="modal-body" id="modalBody">
-                    <!-- Lucentia Darkroom Media Stage -->
                     <div class="modal-media">
                         <div class="modal-image-wrap" id="modalImageWrap">
                             <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" class="modal-image" id="modalImage">
@@ -505,7 +486,6 @@
                         <div class="modal-gallery" id="modalGallery" role="list" aria-label="Series photographs"></div>
                     </div>
 
-                    <!-- Monograph Text & Archival Placard -->
                     <div class="modal-info-panel">
                         <div class="modal-header-block">
                             <div class="modal-category-badge" id="modalCategory"></div>
@@ -562,7 +542,6 @@
         </div>
     </div>
 
-    <!-- Keyboard Shortcuts Guide Modal -->
     <div class="shortcuts-modal" id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle" aria-hidden="true">
         <div class="shortcuts-backdrop" id="shortcutsBackdrop"></div>
         <div class="shortcuts-box">
