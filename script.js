@@ -549,13 +549,13 @@ class ExhibitionRoom {
         document.addEventListener('keydown', e => {
             if (!this.isOpen) return;
             if (e.key === 'Tab') { trapFocus(this.el, e); return; }
-            if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.close(); }
-            else if (e.key === 'ArrowRight') { e.preventDefault(); this.go(1); }
-            else if (e.key === 'ArrowLeft') { e.preventDefault(); this.go(-1); }
-            else if (e.key === ' ') { e.preventDefault(); this.togglePlay(); }
-            else if (e.key.toLowerCase() === 'h') { e.preventDefault(); this.toggleHud(); }
-            else if (e.key.toLowerCase() === 'm') { e.preventDefault(); document.getElementById('playBtn')?.click(); this._syncAudioLabel(); }
-        });
+            if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); this.close(); }
+            else if (e.key === 'ArrowRight') { e.preventDefault(); e.stopImmediatePropagation(); this.go(1); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); e.stopImmediatePropagation(); this.go(-1); }
+            else if (e.key === ' ') { e.preventDefault(); e.stopImmediatePropagation(); this.togglePlay(); }
+            else if (e.key.toLowerCase() === 'h') { e.preventDefault(); e.stopImmediatePropagation(); this.toggleHud(); }
+            else if (e.key.toLowerCase() === 'm') { e.preventDefault(); e.stopImmediatePropagation(); document.getElementById('playBtn')?.click(); this._syncAudioLabel(); }
+        }, true);
     }
 
     _syncAudioLabel() {
@@ -566,6 +566,8 @@ class ExhibitionRoom {
 
     open(startIdx = 0) {
         if (!this.el || !this.slides.length) return;
+        this.app._cancelVT?.();
+        if (document.getElementById('detailModal')?.classList.contains('active')) this.app._closeModalNow();
         this._lastFocus = document.activeElement;
         this.index = Math.max(0, Math.min(this.slides.length - 1, startIdx));
         this.isOpen = true;
@@ -1545,7 +1547,7 @@ class Portfolio {
 
         sheet.innerHTML = frames.map((f, idx) =>
             `<button type="button" class="sheet-frame" data-sheet-idx="${idx}" data-theme="${this._esc(f.series.category)}" data-id="${this._esc(f.series.id)}" aria-label="View ${this._esc(f.title)}">
-                <div class="sheet-frame-img-wrap"><img src="${this._esc(f.src)}" alt="${this._esc(f.title)}" ${idx < 10 ? '' : 'loading="lazy"'} decoding="async"></div>
+                <div class="sheet-frame-img-wrap"><img src="${this._esc(f.src)}" alt="${this._esc(f.title)}" ${idx < 5 ? '' : 'loading="lazy"'} decoding="async"></div>
                 <div class="sheet-frame-meta">
                     <span class="sheet-frame-code">${f.code}</span>
                     <span>${this._esc(f.series.id)}</span>
@@ -1700,6 +1702,7 @@ class Portfolio {
             this.openFrom(el, item, el._scrubIdx || 0);
         });
         el.addEventListener('keydown', e => {
+            if (this.exhibition?.isOpen || window._km_lightbox?.isOpen) return;
             if (e.key === 'Enter' || e.key === ' ') {
                 if (e.target.closest('.card-bookmark-btn')) return;
                 e.preventDefault();
@@ -2151,7 +2154,14 @@ class Portfolio {
         });
     }
 
+    _cancelVT() {
+        try { this._activeVT?.skipTransition?.(); } catch (e) {}
+        this._activeVT = null;
+        document.querySelectorAll('[style*="view-transition-name"]').forEach(n => { n.style.viewTransitionName = ''; });
+    }
+
     openFrom(el, item, photoIdx = 0) {
+        this._cancelVT();
         const img = el?.querySelector ? el.querySelector('.item-image, .plate-img.is-active') : null;
         let ok = false;
         if (img && photoIdx === 0 && this._vtOK()) {
@@ -2160,7 +2170,6 @@ class Portfolio {
         }
         this._srcCard = img ? el : null;
         if (!ok) return this.openModal(item, photoIdx);
-        document.querySelectorAll('[style*="view-transition-name"]').forEach(n => { n.style.viewTransitionName = ''; });
         img.style.viewTransitionName = 'km-hero';
         const t = document.startViewTransition(async () => {
             img.style.viewTransitionName = '';
@@ -2168,12 +2177,17 @@ class Portfolio {
             const mi = document.getElementById('modalImage');
             try { await Promise.race([mi.decode(), new Promise(r => setTimeout(r, 320))]); } catch (e) {}
         });
+        this._activeVT = t;
         t.ready.catch(() => {});
-        t.finished.catch(() => {}).finally(() => { img.style.viewTransitionName = ''; });
+        t.finished.catch(() => {}).finally(() => {
+            img.style.viewTransitionName = '';
+            if (this._activeVT === t) this._activeVT = null;
+        });
     }
 
     closeModal() {
         this._hideQuotePopover?.();
+        this._cancelVT();
         const modal = document.getElementById('detailModal');
         if (!modal?.classList.contains('active')) return;
         const card = this._srcCard && this._srcCard.isConnected ? this._srcCard : null;
@@ -2188,8 +2202,12 @@ class Portfolio {
             this._closeModalNow();
             img.style.viewTransitionName = 'km-hero';
         });
+        this._activeVT = t;
         t.ready.catch(() => {});
-        t.finished.catch(() => {}).finally(() => { img.style.viewTransitionName = ''; });
+        t.finished.catch(() => {}).finally(() => {
+            img.style.viewTransitionName = '';
+            if (this._activeVT === t) this._activeVT = null;
+        });
     }
 
     _closeModalNow() {
@@ -2633,14 +2651,18 @@ class Portfolio {
         const x = r.left + r.width / 2, y = r.top + r.height / 2;
         const rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
         const root = document.documentElement;
-        document.querySelectorAll('[style*="view-transition-name"]').forEach(n => { n.style.viewTransitionName = ''; });
+        this._cancelVT();
         root.classList.add('theme-vt');
         const t = document.startViewTransition(flip);
+        this._activeVT = t;
         t.ready.then(() => root.animate(
             { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${rad}px at ${x}px ${y}px)`] },
             { duration: 680, easing: 'cubic-bezier(0.19, 1, 0.22, 1)', pseudoElement: '::view-transition-new(root)' }
         )).catch(() => {});
-        t.finished.catch(() => {}).finally(() => root.classList.remove('theme-vt'));
+        t.finished.catch(() => {}).finally(() => {
+            root.classList.remove('theme-vt');
+            if (this._activeVT === t) this._activeVT = null;
+        });
     }
 
     /* ---------- Shortcuts Cheatsheet ---------- */
@@ -3024,15 +3046,15 @@ class Lightbox {
         document.addEventListener('keydown', e => {
             if (!this.isOpen) return;
             if (e.key === 'Tab') { trapFocus(this.el, e); return; }
-            if (e.key === 'Escape') { e.stopPropagation(); this.close(); }
-            else if (e.key === 'ArrowLeft') { this.stopSlideshow(); this.navigate(-1); }
-            else if (e.key === 'ArrowRight') { this.stopSlideshow(); this.navigate(1); }
-            else if (e.key === '+' || e.key === '=') { this.stopSlideshow(); this._zoomStep(0.4); }
-            else if (e.key === '-') { this.stopSlideshow(); this._zoomStep(-0.4); }
-            else if (e.key === '0') this._resetZoom(true);
-            else if (e.key === ' ') { e.preventDefault(); this.toggleSlideshow(); }
-            else if (e.key.toLowerCase() === 'h') this.toggleHud();
-        });
+            if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); this.close(); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); e.stopImmediatePropagation(); this.stopSlideshow(); this.navigate(-1); }
+            else if (e.key === 'ArrowRight') { e.preventDefault(); e.stopImmediatePropagation(); this.stopSlideshow(); this.navigate(1); }
+            else if (e.key === '+' || e.key === '=') { e.preventDefault(); e.stopImmediatePropagation(); this.stopSlideshow(); this._zoomStep(0.4); }
+            else if (e.key === '-') { e.preventDefault(); e.stopImmediatePropagation(); this.stopSlideshow(); this._zoomStep(-0.4); }
+            else if (e.key === '0') { e.preventDefault(); e.stopImmediatePropagation(); this._resetZoom(true); }
+            else if (e.key === ' ') { e.preventDefault(); e.stopImmediatePropagation(); this.toggleSlideshow(); }
+            else if (e.key.toLowerCase() === 'h') { e.preventDefault(); e.stopImmediatePropagation(); this.toggleHud(); }
+        }, true);
 
         this.imgWrap.addEventListener('click', e => {
             if (this.didDrag) { this.didDrag = false; return; }
@@ -3633,7 +3655,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const open = () => {
         const b = document.body.classList;
         if (b.contains('lb-open') || b.contains('exh-open')) return;
-        if (b.contains('modal-open')) window.kmPortfolio?.closeModal();
+        window.kmPortfolio?._cancelVT?.();
+        if (b.contains('modal-open')) window.kmPortfolio?._closeModalNow();
         if (!root) build();
         last = document.activeElement;
         root.classList.add('on');
