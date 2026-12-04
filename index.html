@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#080807">
+    <meta name="theme-color" content="#070706">
     <meta name="color-scheme" content="dark light">
     <title>KM's Archive — Written &amp; Visual Works by Khaerul</title>
     <meta name="description" content="KM's Archive: curated written (Eloquentia) and visual (Lucentia) pieces by Khaerul on love, life, and memory.">
     <meta name="author" content="Khaerul">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23080807'/%3E%3Ctext%20x='32'%20y='43'%20text-anchor='middle'%20font-family='Cormorant%20Garamond,Georgia,serif'%20font-size='34'%20font-weight='500'%20fill='%23cbb68e'%3EKM%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23070706'/%3E%3Ctext%20x='32'%20y='43'%20text-anchor='middle'%20font-family='Cormorant%20Garamond,Georgia,serif'%20font-size='34'%20font-weight='500'%20fill='%23cbb68e'%3EKM%3C/text%3E%3C/svg%3E">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
@@ -39,11 +39,11 @@
                 var dark = saved ? saved === 'dark' : !window.matchMedia('(prefers-color-scheme: light)').matches;
                 document.documentElement.dataset.theme = dark ? 'dark' : 'light';
                 var tc = document.querySelector('meta[name="theme-color"]');
-                if (tc) tc.setAttribute('content', dark ? '#080807' : '#f5f1e8');
+                if (tc) tc.setAttribute('content', dark ? '#070706' : '#f5f1e8');
             } catch (e) {}
         })();
     </script>
-    <link rel="stylesheet" href="style_min.css?v=e6be40c1">
+    <link rel="stylesheet" href="style_min.css?v=6b7ba828">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -58,6 +58,7 @@
     <!-- Fast Architectural Entry Curtain -->
     <div class="loader" id="loader" role="status" aria-label="Loading archive">
         <div class="loader-inner">
+            <div class="loader-folio">VOL. I · 2023—2026</div>
             <div class="loader-logo">KM'S ARCHIVE</div>
             <div class="loader-line">
                 <div class="loader-line-inner" id="loaderProgress"></div>
@@ -96,18 +97,23 @@
                 <a href="#about"      class="nav-link"        data-index="04">About</a>
             </div>
             <div class="nav-mobile-footer">
-                <button type="button" class="nav-mobile-action" id="mobileSearchBtn">Search Archive <kbd>/</kbd></button>
-                <button type="button" class="nav-mobile-action" id="mobileRandomBtn">Random Piece <kbd>R</kbd></button>
+                <button type="button" class="nav-mobile-action" id="mobileExhibitionBtn">Exhibition <kbd>E</kbd></button>
+                <button type="button" class="nav-mobile-action" id="mobileSearchBtn">Search <kbd>/</kbd></button>
+                <button type="button" class="nav-mobile-action" id="mobileRandomBtn">Random <kbd>R</kbd></button>
             </div>
         </nav>
         <div class="header-utils">
             <span class="header-time" id="headerTime" aria-live="off"></span>
+            <button type="button" class="util-btn util-exh" id="headerExhibitionBtn" aria-label="Enter curated exhibition mode (press E)" title="Enter Exhibition (E)">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M8 10h.01M3 16l5-5 4 4 3-3 6 6"/></svg>
+                <span class="util-label">Exhibition</span>
+            </button>
             <button type="button" class="util-btn util-search" id="headerSearchBtn" aria-label="Search archive (press /)" title="Search archive (/)">
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                 <span class="util-label">Search</span>
                 <kbd>/</kbd>
             </button>
-            <button type="button" class="util-btn util-saved" id="headerSavedBtn" aria-label="View saved pieces" title="Saved pieces" aria-pressed="false">
+            <button type="button" class="util-btn util-saved" id="headerSavedBtn" aria-label="View saved pieces and highlights" title="Saved shelf" aria-pressed="false">
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4V4z"/></svg>
                 <span class="saved-badge" id="savedBadge" hidden>0</span>
             </button>
@@ -134,7 +140,7 @@
                 <div class="hero-content">
                     <div class="hero-eyebrow">
                         <span class="eyebrow-line" aria-hidden="true"></span>
-                        <span class="eyebrow-text">KHAERUL'S ARCHIVE — EST. 2026</span>
+                        <span class="eyebrow-text">KHAERUL'S ARCHIVE — VOL. I · 2023—2026</span>
                     </div>
                     <h1 class="hero-title">
                         <span class="hero-word" data-word="KHAERUL'S">Khaerul's</span>
@@ -143,6 +149,11 @@
                     <p class="hero-subtitle">Through the lens and pen of Khaerul, the chaos of existence finds its clarity. This collection is a deliberate exercise in the art of leaving out—preserving only what is essential for the heart to remember.</p>
                     <div class="hero-cta">
                         <a href="#eloquentia" class="cta-btn" id="heroExploreBtn"><span>Explore Archive</span></a>
+                        <button type="button" class="cta-ghost cta-exhibition" id="heroExhibitionBtn" title="Enter fullscreen curated exhibition (E)">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon fill="currentColor" points="8 5 19 12 8 19"/></svg>
+                            <span>Exhibition</span>
+                            <kbd>E</kbd>
+                        </button>
                         <button type="button" class="cta-ghost" id="heroRandomBtn" title="Open a random piece (R)">
                             <span>Surprise Me</span>
                             <kbd>R</kbd>
@@ -157,16 +168,21 @@
                     </div>
                 </div>
 
-                <!-- Curated Exhibition Plate Showcase (Real Lucentia Photography) -->
+                <!-- Dual-Layer Crossfading Exhibition Plate Showcase -->
                 <div class="hero-stage" id="heroStage">
                     <div class="hero-plate" id="heroPlate" role="button" tabindex="0" aria-label="Open featured photographic series">
                         <div class="plate-corners" aria-hidden="true">
                             <span></span><span></span><span></span><span></span>
                         </div>
                         <div class="plate-viewport">
-                            <img src="ARCH.avif" alt="Architectural Obscura — featured plate from Lucentia" class="plate-img" id="heroPlateImg" fetchpriority="high" decoding="async">
+                            <img src="ARCH.avif" alt="Architectural Obscura — featured plate from Lucentia" class="plate-img plate-img-a is-active" id="heroPlateImgA" fetchpriority="high" decoding="async">
+                            <img src="NATURE.avif" alt="" class="plate-img plate-img-b" id="heroPlateImgB" decoding="async" aria-hidden="true">
                             <div class="plate-sheen" aria-hidden="true"></div>
                             <div class="plate-vignette" aria-hidden="true"></div>
+                            <div class="plate-nav-controls">
+                                <button type="button" class="plate-arrow plate-arrow-prev" id="heroPlatePrev" aria-label="Previous featured plate">‹</button>
+                                <button type="button" class="plate-arrow plate-arrow-next" id="heroPlateNext" aria-label="Next featured plate">›</button>
+                            </div>
                             <div class="plate-overlay-meta">
                                 <span class="plate-code" id="heroPlateCode">PLATE 01 · PH-2026-001</span>
                                 <span class="plate-open-hint">Open Series →</span>
@@ -206,9 +222,9 @@
             </div>
         </section>
 
-        <!-- Editorial Typographic Marquee -->
-        <div class="marquee" aria-hidden="true">
-            <div class="marquee-track">
+        <!-- Velocity-Reactive Editorial Typographic Marquee -->
+        <div class="marquee" id="marqueeBand" aria-hidden="true">
+            <div class="marquee-track" id="marqueeTrack">
                 <div class="marquee-group">
                     <span>Eloquentia</span><i></i><span>Lucentia</span><i></i><span>Love</span><i></i><span>Life</span><i></i><span>Memory</span><i></i><span>Light &amp; Shadow</span><i></i>
                 </div>
@@ -218,9 +234,9 @@
             </div>
         </div>
 
-        <!-- Archive Wings Wrapper (keeps sticky filter bar scoped cleanly to Eloquentia & Lucentia) -->
+        <!-- Archive Wings Wrapper (keeps sticky filter bar scoped cleanly to Archive Catalog) -->
         <div class="archive-wings" id="archiveWings">
-            <!-- Flush-Docked Archival Filter & Index Bar -->
+            <!-- Flush-Docked Archival Filter, Mode & Index Bar -->
             <div class="category-nav" id="categoryNav" role="region" aria-label="Archive filters and sorting">
                 <div class="container">
                     <div class="category-row">
@@ -247,7 +263,11 @@
                         <div class="category-controls">
                             <span class="result-status" id="resultStatus" aria-live="polite">15 works</span>
                             <button type="button" class="filter-reset-btn" id="filterResetBtn" hidden>Reset</button>
-                            <div class="category-sort">
+                            <div class="archive-mode-switch" role="group" aria-label="Archive layout mode">
+                                <button type="button" class="mode-btn active" id="modeIndexBtn" data-mode="index" aria-pressed="true">Index</button>
+                                <button type="button" class="mode-btn" id="modeChronicleBtn" data-mode="chronicle" aria-pressed="false">Chronicle</button>
+                            </div>
+                            <div class="category-sort" id="sortWrap">
                                 <label class="sort-label" for="sortSelect" id="sort-label">SORT</label>
                                 <select class="filter-select" id="sortSelect" aria-labelledby="sort-label">
                                     <option value="date-desc">Newest</option>
@@ -262,15 +282,48 @@
                 </div>
             </div>
 
+            <!-- Saved Collected Passages (shown in Saved tab when highlights exist) -->
+            <section class="saved-quotes-section" id="savedQuotesSection" hidden aria-label="Collected reading highlights">
+                <div class="container">
+                    <div class="sq-head">
+                        <div>
+                            <span class="sq-kicker">PERSONAL MARGINALIA</span>
+                            <h2 class="sq-title">Collected Passages</h2>
+                        </div>
+                        <span class="sq-count" id="savedQuotesCount">0 passages</span>
+                    </div>
+                    <div class="sq-grid" id="savedQuotesGrid"></div>
+                </div>
+            </section>
+
             <!-- Empty State (shown only when Saved or filter returns zero results) -->
             <section class="archive-empty" id="archiveEmpty" hidden aria-live="polite">
                 <div class="container">
                     <div class="empty-card">
                         <div class="empty-kicker">ARCHIVE INDEX</div>
                         <h2 class="empty-title" id="emptyTitle">Your reading shelf is quiet</h2>
-                        <p class="empty-desc" id="emptyDesc">Tap the bookmark icon on any written piece or visual series to preserve it here for quick return.</p>
+                        <p class="empty-desc" id="emptyDesc">Tap the bookmark icon on any written piece or visual series—or highlight a favorite sentence inside any essay—to preserve it here.</p>
                         <button type="button" class="cta-btn" id="emptyResetBtn"><span>Show All Works</span></button>
                     </div>
+                </div>
+            </section>
+
+            <!-- Chronological Archive Timeline Mode (2023—2026) -->
+            <section class="chronicle-section" id="archiveChronicle" hidden aria-label="Chronological archive timeline">
+                <div class="container">
+                    <div class="section-header">
+                        <div class="section-kicker-row">
+                            <span class="section-num-tag">01—03</span>
+                            <span class="section-kicker">CHRONOLOGICAL LEDGER</span>
+                            <span class="section-stats-pill">2023 → 2026 · 15 ARCHIVED WORKS</span>
+                        </div>
+                        <h2 class="section-title">
+                            <span class="section-title-line">Archive</span>
+                            <span class="section-title-line section-title-accent">Chronicle</span>
+                        </h2>
+                        <p class="section-subtitle">Every written piece and photographic series traced along its quiet progression through time—from the earliest entries of 2023 to the visual monograph of 2026.</p>
+                    </div>
+                    <div class="chronicle-spine" id="chronicleSpine"></div>
                 </div>
             </section>
 
@@ -309,18 +362,25 @@
                             </h2>
                             <p class="section-subtitle">Visual observations of light and shadow—capturing the random fragments of existence that the heart chooses to remember.</p>
                         </div>
-                        <div class="view-switcher" role="group" aria-label="Lucentia display mode">
-                            <button type="button" class="view-btn active" id="viewSeriesBtn" data-view="series" aria-pressed="true">
-                                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>
-                                <span>Series</span>
+                        <div class="lucentia-header-tools">
+                            <button type="button" class="lucentia-exh-btn" id="lucentiaExhibitionBtn">
+                                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon fill="currentColor" points="8 5 19 12 8 19"/></svg>
+                                <span>Exhibition Room</span>
                             </button>
-                            <button type="button" class="view-btn" id="viewSheetBtn" data-view="sheet" aria-pressed="false">
-                                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="5" height="5"/><rect x="9.5" y="3" width="5" height="5"/><rect x="16" y="3" width="5" height="5"/><rect x="3" y="9.5" width="5" height="5"/><rect x="9.5" y="9.5" width="5" height="5"/><rect x="16" y="9.5" width="5" height="5"/><rect x="3" y="16" width="5" height="5"/><rect x="9.5" y="16" width="5" height="5"/><rect x="16" y="16" width="5" height="5"/></svg>
-                                <span>Contact Sheet</span>
-                            </button>
+                            <div class="view-switcher" role="group" aria-label="Lucentia display mode">
+                                <button type="button" class="view-btn active" id="viewSeriesBtn" data-view="series" aria-pressed="true">
+                                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>
+                                    <span>Series</span>
+                                </button>
+                                <button type="button" class="view-btn" id="viewSheetBtn" data-view="sheet" aria-pressed="false">
+                                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="5" height="5"/><rect x="9.5" y="3" width="5" height="5"/><rect x="16" y="3" width="5" height="5"/><rect x="3" y="9.5" width="5" height="5"/><rect x="9.5" y="9.5" width="5" height="5"/><rect x="16" y="9.5" width="5" height="5"/><rect x="3" y="16" width="5" height="5"/><rect x="9.5" y="16" width="5" height="5"/><rect x="16" y="16" width="5" height="5"/></svg>
+                                    <span>Contact Sheet</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                     <div class="gallery-grid lucentia-gallery" id="lucentiaGrid"></div>
+                    <div class="sheet-toolbar" id="sheetToolbar" hidden role="group" aria-label="Filter contact sheet by series"></div>
                     <div class="lucentia-sheet" id="lucentiaSheet" hidden aria-label="Photographic contact sheet of all 27 plates"></div>
                 </div>
             </section>
@@ -399,6 +459,7 @@
                 </div>
                 <div class="footer-shortcuts" aria-label="Interactive shortcuts">
                     <button type="button" class="shortcut-chip" data-action="search"><kbd>/</kbd> Search</button>
+                    <button type="button" class="shortcut-chip" data-action="exhibition"><kbd>E</kbd> Exhibition</button>
                     <button type="button" class="shortcut-chip" data-action="theme"><kbd>T</kbd> Theme</button>
                     <button type="button" class="shortcut-chip" data-action="music"><kbd>M</kbd> Music</button>
                     <button type="button" class="shortcut-chip" data-action="random"><kbd>R</kbd> Random</button>
@@ -408,14 +469,13 @@
                     <a href="#eloquentia">Eloquentia</a>
                     <a href="#lucentia">Lucentia</a>
                     <a href="#about">About</a>
-                    <a href="feed.xml">RSS</a>
                     <a href="#home">Top ↑</a>
                 </nav>
             </div>
         </footer>
     </main>
 
-    <!-- Bottom-Right Ambient Utility Dock (Collapsible Audio + Progress Back-to-Top) -->
+    <!-- Bottom-Right Ambient Utility Dock (Collapsible Audio with Live Spectrum + Progress Back-to-Top) -->
     <div class="corner-dock" id="cornerDock">
         <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
             <svg class="btt-ring" viewBox="0 0 40 40" aria-hidden="true">
@@ -429,16 +489,17 @@
             <button type="button" class="audio-btn audio-play-btn" id="playBtn" aria-label="Play music" aria-pressed="false" title="Play / Pause music (M)">
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon fill="currentColor" points="7 4 20 12 7 20"/></svg>
             </button>
-            <div class="audio-visualizer" id="audioViz" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-            </div>
+            <canvas class="audio-spectrum" id="audioSpectrum" width="26" height="16" aria-hidden="true"></canvas>
             <div class="audio-details">
                 <span class="audio-track">Soldier, Poet, King</span>
                 <span class="audio-time" id="audioTime" aria-hidden="true">0:00</span>
             </div>
-            <button type="button" class="audio-btn audio-vol-btn" id="volumeBtn" aria-label="Mute music" aria-pressed="false" title="Mute / Unmute">
-                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
-            </button>
+            <div class="audio-vol-group">
+                <button type="button" class="audio-btn audio-vol-btn" id="volumeBtn" aria-label="Mute music" aria-pressed="false" title="Mute / Unmute">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+                </button>
+                <input type="range" class="audio-vol-slider" id="audioVolSlider" min="0" max="100" value="30" aria-label="Volume level">
+            </div>
             <button type="button" class="audio-btn audio-collapse-btn" id="audioCollapseBtn" aria-label="Minimize audio player" aria-expanded="true" title="Minimize / Expand player">
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
             </button>
@@ -463,12 +524,17 @@
                 </div>
                 <div class="modal-topbar-actions">
                     <div class="reading-toolbar" id="readingToolbar" hidden>
+                        <div class="rt-papers" role="group" aria-label="Reading paper tone">
+                            <button type="button" class="rt-paper-dot" data-paper="obsidian" aria-label="Obsidian paper" title="Obsidian dark paper"></button>
+                            <button type="button" class="rt-paper-dot" data-paper="sepia" aria-label="Sepia paper" title="Warm sepia vellum"></button>
+                            <button type="button" class="rt-paper-dot" data-paper="parchment" aria-label="Parchment paper" title="Light archival parchment"></button>
+                        </div>
                         <div class="rt-group" role="group" aria-label="Reading text size">
                             <button type="button" class="rt-btn" data-rt="font-dec" aria-label="Decrease text size" title="Decrease text size">A−</button>
                             <span class="rt-scale-read" id="rtScaleRead" aria-hidden="true">100%</span>
                             <button type="button" class="rt-btn" data-rt="font-inc" aria-label="Increase text size" title="Increase text size">A+</button>
                         </div>
-                        <button type="button" class="rt-btn" data-rt="columns" aria-pressed="false" title="Toggle 2-column spread">2-Col</button>
+                        <button type="button" class="rt-btn rt-hide-sm" data-rt="columns" aria-pressed="false" title="Toggle 2-column spread">2-Col</button>
                         <button type="button" class="rt-btn" data-rt="zen" aria-pressed="false" title="Toggle focus mode (Z)">Focus</button>
                         <button type="button" class="rt-btn rt-hide-sm" data-rt="print" aria-label="Print piece" title="Print piece">Print</button>
                     </div>
@@ -487,10 +553,11 @@
 
             <div class="modal-content" id="modalContent">
                 <div class="modal-body" id="modalBody">
-                    <!-- Lucentia Darkroom Media Stage -->
+                    <!-- Lucentia Darkroom Media Stage (Dual-layer crossfade) -->
                     <div class="modal-media">
                         <div class="modal-image-wrap" id="modalImageWrap">
-                            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" class="modal-image" id="modalImage">
+                            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" class="modal-image is-front" id="modalImage">
+                            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" class="modal-image modal-image-back" id="modalImageBack" aria-hidden="true">
                             <div class="modal-image-overlay" aria-hidden="true"></div>
                             <button type="button" class="stage-nav stage-prev" id="stagePrev" aria-label="Previous photo">‹</button>
                             <button type="button" class="stage-nav stage-next" id="stageNext" aria-label="Next photo">›</button>
@@ -515,7 +582,10 @@
 
                         <div class="modal-description" id="modalDescription"></div>
 
-                        <div class="modal-end-mark" id="modalEndMark" aria-hidden="true">✦</div>
+                        <div class="modal-end-mark" id="modalEndMark" aria-hidden="true">
+                            <span class="end-glyph">✦</span>
+                            <span class="end-stamp" id="modalEndStamp">SELECT ANY PASSAGE TO QUOTE OR PRESERVE</span>
+                        </div>
 
                         <div class="modal-divider" aria-hidden="true"></div>
 
@@ -560,6 +630,61 @@
                 </div>
             </div>
         </div>
+
+        <!-- Floating Select-to-Quote Archival Marginalia Popover -->
+        <div class="quote-popover" id="quotePopover" role="toolbar" aria-label="Passage actions" hidden>
+            <button type="button" class="qp-btn" id="qpCopyBtn">Copy Quote</button>
+            <span class="qp-sep" aria-hidden="true"></span>
+            <button type="button" class="qp-btn qp-accent" id="qpSaveBtn">Save Highlight</button>
+        </div>
+    </div>
+
+    <!-- Curated Fullscreen Museum Exhibition Room -->
+    <div class="exhibition" id="exhibitionModal" role="dialog" aria-modal="true" aria-label="Curated Exhibition Room" aria-hidden="true">
+        <div class="exh-stage" id="exhStage">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" class="exh-img is-active" id="exhImgA">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" class="exh-img" id="exhImgB" aria-hidden="true">
+            <div class="exh-vignette" aria-hidden="true"></div>
+        </div>
+
+        <div class="exh-progress" aria-hidden="true">
+            <div class="exh-progress-fill" id="exhProgressFill"></div>
+        </div>
+
+        <div class="exh-topbar">
+            <div class="exh-room-meta">
+                <span class="exh-room-tag">EXHIBITION ROOM</span>
+                <span class="exh-counter" id="exhCounter">01 / 27</span>
+            </div>
+            <div class="exh-top-actions">
+                <button type="button" class="exh-ctl-btn" id="exhAudioBtn" title="Toggle ambient soundtrack (M)">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+                    <span id="exhAudioLabel">Sound</span>
+                </button>
+                <button type="button" class="exh-ctl-btn" id="exhPlayBtn" title="Play / Pause exhibition (Space)">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect fill="currentColor" x="6" y="4" width="4" height="16"/><rect fill="currentColor" x="14" y="4" width="4" height="16"/></svg>
+                    <span id="exhPlayLabel">Pause</span>
+                </button>
+                <button type="button" class="exh-ctl-btn" id="exhHudBtn" title="Hide / Show captions (H)">HUD</button>
+                <button type="button" class="exh-close-btn" id="exhCloseBtn" aria-label="Exit exhibition (Esc)">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <button type="button" class="exh-arrow exh-prev" id="exhPrevBtn" aria-label="Previous exhibition plate">‹</button>
+        <button type="button" class="exh-arrow exh-next" id="exhNextBtn" aria-label="Next exhibition plate">›</button>
+
+        <div class="exh-placard">
+            <div class="exh-placard-copy">
+                <div class="exh-series-kicker" id="exhSeriesKicker">ROOM 01 · PH-2026-001 · ARCHITECTURE</div>
+                <h2 class="exh-series-title" id="exhSeriesTitle">Architectural Obscura</h2>
+                <p class="exh-inscription" id="exhInscription"></p>
+            </div>
+            <div class="exh-placard-actions">
+                <button type="button" class="exh-open-series" id="exhOpenSeriesBtn">Inspect Full Series →</button>
+            </div>
+        </div>
     </div>
 
     <!-- Keyboard Shortcuts Guide Modal -->
@@ -577,19 +702,19 @@
             </div>
             <div class="shortcuts-grid">
                 <div class="sc-group">
-                    <h3>Global</h3>
+                    <h3>Archive &amp; Global</h3>
                     <div class="sc-row"><span>Open Search &amp; Commands</span><span class="sc-keys"><kbd>/</kbd> <kbd>⌘K</kbd></span></div>
+                    <div class="sc-row"><span>Enter Exhibition Room</span><span class="sc-keys"><kbd>E</kbd></span></div>
                     <div class="sc-row"><span>Toggle Obsidian / Parchment</span><span class="sc-keys"><kbd>T</kbd></span></div>
                     <div class="sc-row"><span>Play / Pause Ambient Audio</span><span class="sc-keys"><kbd>M</kbd></span></div>
                     <div class="sc-row"><span>Open Random Work</span><span class="sc-keys"><kbd>R</kbd></span></div>
-                    <div class="sc-row"><span>Toggle Shortcuts Guide</span><span class="sc-keys"><kbd>?</kbd></span></div>
-                    <div class="sc-row"><span>Close Any Dialog</span><span class="sc-keys"><kbd>Esc</kbd></span></div>
+                    <div class="sc-row"><span>Shortcuts / Close Dialog</span><span class="sc-keys"><kbd>?</kbd> <kbd>Esc</kbd></span></div>
                 </div>
                 <div class="sc-group">
                     <h3>Reader &amp; Darkroom</h3>
                     <div class="sc-row"><span>Next / Previous Work or Plate</span><span class="sc-keys"><kbd>←</kbd> <kbd>→</kbd></span></div>
                     <div class="sc-row"><span>Switch Photo in Series</span><span class="sc-keys"><kbd>[</kbd> <kbd>]</kbd></span></div>
-                    <div class="sc-row"><span>Save / Bookmark Current Work</span><span class="sc-keys"><kbd>B</kbd></span></div>
+                    <div class="sc-row"><span>Save / Bookmark Work</span><span class="sc-keys"><kbd>B</kbd></span></div>
                     <div class="sc-row"><span>Focus Reading Mode</span><span class="sc-keys"><kbd>Z</kbd></span></div>
                     <div class="sc-row"><span>Lightbox Zoom</span><span class="sc-keys"><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd></span></div>
                     <div class="sc-row"><span>Slideshow / Hide HUD</span><span class="sc-keys"><kbd>Space</kbd> <kbd>H</kbd></span></div>
@@ -598,6 +723,6 @@
         </div>
     </div>
 
-    <script src="script_min.js?v=e6be40c1" defer></script>
+    <script src="script_min.js?v=6b7ba828" defer></script>
 </body>
 </html>
