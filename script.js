@@ -217,7 +217,7 @@ const svgIcon = (name, cls) => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox=
         if (t[0] === '-' && t.slice(1) in window.KM_FX) window.KM_FX[t.slice(1)] = false;
     });
 })();
-window.KM_BUILD = '2026-12-04a';
+window.KM_BUILD = '2026-12-05a';
 
 const FOCUSABLE_SEL = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -235,7 +235,7 @@ function trapFocus(container, e) {
     }
 }
 
-/* ---------- Butter-Smooth Inertial Wheel Scroll & Velocity Bus ---------- */
+/* ---------- Native-First Smooth Scroll & Passive Velocity Bus ---------- */
 class SmoothScrollEngine {
     constructor() {
         this.velocity = 0;
@@ -244,13 +244,66 @@ class SmoothScrollEngine {
         this.running = false;
         this.enabled = false;
         this._raf = 0;
+        this._lastTick = 0;
+        this._lastScrollY = window.scrollY;
+        this._lastScrollT = performance.now();
+        this._lastWheelT = 0;
+        this._trackpadUntil = 0;
+
+        // Always track scroll velocity passively so VelocityMarquee reacts smoothly
+        // even under native 120Hz MacBook trackpad / touch scrolling.
+        window.addEventListener('scroll', () => {
+            const now = performance.now();
+            const y = window.scrollY;
+            if (!this.running) {
+                const dt = Math.max(8, Math.min(80, now - this._lastScrollT));
+                const dy = y - this._lastScrollY;
+                const inst = (dy / dt) * 16 * 0.35;
+                this.velocity = Math.max(-45, Math.min(45, this.velocity * 0.45 + inst * 0.55));
+                this.currentY = y;
+                this.targetY = y;
+            }
+            this._lastScrollY = y;
+            this._lastScrollT = now;
+        }, { passive: true });
 
         const fine = matchMedia('(any-hover: hover) and (any-pointer: fine)').matches;
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!fine || reduce || !window.KM_FX.smooth || document.documentElement.classList.contains('lite')) return;
+        const nav = navigator;
+        const plat = (nav.userAgentData?.platform || nav.platform || nav.userAgent || '').toLowerCase();
+        // macOS / iPadOS already deliver hardware-accelerated 120Hz off-main-thread inertial
+        // trackpad & Magic Mouse scrolling. Never attach a non-passive wheel interceptor there.
+        const isApple = /mac|iphone|ipad|ipod/.test(plat);
+        if (!fine || reduce || isApple || !window.KM_FX.smooth || document.documentElement.classList.contains('lite')) return;
 
         this.enabled = true;
-        this._bind();
+        this._bindDiscreteWheel();
+    }
+
+    sampleVelocity(dt) {
+        if (!this.running && Math.abs(this.velocity) > 0.01) {
+            this.velocity *= Math.exp(-8.5 * dt);
+            if (Math.abs(this.velocity) < 0.05) this.velocity = 0;
+        }
+        return this.velocity;
+    }
+
+    stop() {
+        if (!this.running) return;
+        cancelAnimationFrame(this._raf);
+        this._raf = 0;
+        this.running = false;
+        this.currentY = window.scrollY;
+        this.targetY = window.scrollY;
+        this._lastScrollY = window.scrollY;
+    }
+
+    _jump(y) {
+        try {
+            window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+        } catch (e) {
+            window.scrollTo(0, y);
+        }
     }
 
     _blocked(target) {
@@ -260,9 +313,33 @@ class SmoothScrollEngine {
         return false;
     }
 
-    _bind() {
+    _isTrackpadEvent(e, now) {
+        if (e.deltaMode !== 0) return false; // line/page mode is always a discrete mouse wheel
+        if (e.deltaX !== 0) return true;     // diagonal/horizontal micro-drift => touchpad
+        if (!Number.isInteger(e.deltaY)) return true; // sub-pixel delta => precision touchpad
+        const absY = Math.abs(e.deltaY);
+        if (absY < 40) return true;          // fine pixel ticks => touchpad / smooth wheel
+        if (typeof e.wheelDeltaY === 'number' && e.wheelDeltaY !== 0 && Math.abs(e.wheelDeltaY) % 120 !== 0) {
+            return true;                     // non-120 multiples => Windows Precision Touchpad
+        }
+        if (now - this._lastWheelT < 22 && absY < 90) return true;
+        return false;
+    }
+
+    _bindDiscreteWheel() {
         window.addEventListener('wheel', e => {
-            if (!this.enabled || e.ctrlKey || e.metaKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || this._blocked(e.target)) return;
+            if (!this.enabled || e.ctrlKey || e.metaKey || e.shiftKey || this._blocked(e.target)) return;
+            const now = performance.now();
+            if (this._isTrackpadEvent(e, now)) {
+                this._trackpadUntil = now + 1200;
+                this._lastWheelT = now;
+                this.stop(); // hand off instantly to native OS precision touchpad momentum
+                return;
+            }
+            this._lastWheelT = now;
+            if (now < this._trackpadUntil) return;
+            if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+
             e.preventDefault();
             if (!this.running) {
                 this.currentY = window.scrollY;
@@ -270,17 +347,18 @@ class SmoothScrollEngine {
             }
             const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
             const delta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
-            this.targetY = Math.max(0, Math.min(max, this.targetY + delta * 0.92));
+            this.targetY = Math.max(0, Math.min(max, this.targetY + delta));
             this._kick();
         }, { passive: false });
 
-        // Keep synced if user drags scrollbar or uses keyboard page-up/down
-        window.addEventListener('scroll', () => {
-            if (!this.running) {
-                const dy = window.scrollY - this.currentY;
-                this.velocity = Math.max(-45, Math.min(45, dy * 0.35));
-                this.currentY = window.scrollY;
-                this.targetY = window.scrollY;
+        // Cancel programmatic glide immediately on any direct user scroll intent
+        window.addEventListener('touchstart', () => this.stop(), { passive: true });
+        window.addEventListener('pointerdown', e => {
+            if (e.clientX >= document.documentElement.clientWidth - 20) this.stop();
+        }, { passive: true });
+        window.addEventListener('keydown', e => {
+            if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
+                this.stop();
             }
         }, { passive: true });
     }
@@ -288,30 +366,36 @@ class SmoothScrollEngine {
     scrollTo(y) {
         const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
         const dest = Math.max(0, Math.min(max, y));
-        if (!this.enabled) {
-            window.scrollTo({ top: dest, behavior: 'smooth' });
-            return;
-        }
-        this.currentY = window.scrollY;
-        this.targetY = dest;
-        this._kick();
+        this.stop();
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: dest, left: 0, behavior: reduce ? 'auto' : 'smooth' });
     }
 
     _kick() {
         if (this.running) return;
         this.running = true;
-        const step = () => {
+        this._lastTick = performance.now();
+        const step = now => {
+            if (!this.running) return;
+            const dt = Math.min(0.05, Math.max(0.001, (now - this._lastTick) / 1000));
+            this._lastTick = now;
             const diff = this.targetY - this.currentY;
-            this.velocity = diff * 0.115;
-            this.currentY += this.velocity;
-            if (Math.abs(diff) < 0.45) {
+            // Frame-rate-independent exponential damping (consistent across 60Hz / 120Hz / 144Hz+)
+            const alpha = 1 - Math.exp(-14 * dt);
+            const delta = diff * alpha;
+            this.velocity = Math.max(-45, Math.min(45, (delta / dt) * 0.016));
+            this.currentY += delta;
+            if (Math.abs(diff) < 0.5) {
                 this.currentY = this.targetY;
                 this.velocity = 0;
-                window.scrollTo(0, Math.round(this.currentY));
+                this._jump(Math.round(this.currentY));
+                this._lastScrollY = window.scrollY;
                 this.running = false;
+                this._raf = 0;
                 return;
             }
-            window.scrollTo(0, this.currentY);
+            this._jump(this.currentY);
+            this._lastScrollY = this.currentY;
             this._raf = requestAnimationFrame(step);
         };
         this._raf = requestAnimationFrame(step);
@@ -332,6 +416,7 @@ class VelocityMarquee {
         this.inView = true;
         this.lastTime = performance.now();
         this.halfWidth = 0;
+        this._raf = 0;
 
         this.track.classList.add('js-driven');
         const measure = () => { this.halfWidth = this.track.scrollWidth / 2; };
@@ -342,26 +427,43 @@ class VelocityMarquee {
         this.band.addEventListener('pointerenter', () => { this.hovered = true; });
         this.band.addEventListener('pointerleave', () => { this.hovered = false; });
 
-        new IntersectionObserver(entries => {
-            this.inView = entries[entries.length - 1].isIntersecting;
-        }, { threshold: 0 }).observe(this.band);
-
         const tick = now => {
+            this._raf = 0;
+            if (!this.inView || document.hidden) return;
             const dt = Math.min(40, now - this.lastTime) / 1000;
             this.lastTime = now;
             const b = document.body.classList;
-            const paused = !this.inView || document.hidden || b.contains('modal-open') || b.contains('lb-open') || b.contains('pal-open') || b.contains('exh-open');
-            if (!paused && this.halfWidth > 0) {
+            const modalOpen = b.contains('modal-open') || b.contains('lb-open') || b.contains('pal-open') || b.contains('exh-open');
+            if (!modalOpen && this.halfWidth > 0) {
                 const baseSpeed = this.hovered ? 12 : 42;
-                const velBoost = (this.smooth?.velocity || 0) * 14;
+                const vel = this.smooth?.sampleVelocity ? this.smooth.sampleVelocity(dt) : (this.smooth?.velocity || 0);
+                const velBoost = vel * 14;
                 this.offset += (baseSpeed + velBoost) * dt;
                 while (this.offset >= this.halfWidth) this.offset -= this.halfWidth;
                 while (this.offset < 0) this.offset += this.halfWidth;
                 this.track.style.transform = `translate3d(${-this.offset.toFixed(2)}px, 0, 0)`;
             }
-            requestAnimationFrame(tick);
+            this._raf = requestAnimationFrame(tick);
         };
-        requestAnimationFrame(tick);
+
+        const start = () => {
+            if (this._raf || !this.inView || document.hidden) return;
+            this.lastTime = performance.now();
+            this._raf = requestAnimationFrame(tick);
+        };
+
+        new IntersectionObserver(entries => {
+            this.inView = entries[entries.length - 1].isIntersecting;
+            if (this.inView) start();
+            else if (this._raf) { cancelAnimationFrame(this._raf); this._raf = 0; }
+        }, { threshold: 0 }).observe(this.band);
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && this._raf) { cancelAnimationFrame(this._raf); this._raf = 0; }
+            else if (!document.hidden && this.inView) start();
+        });
+
+        start();
     }
 }
 
@@ -2901,31 +3003,60 @@ class Portfolio {
         const headerProg = document.getElementById('headerProgress');
         const backToTop  = document.getElementById('backToTop');
         const ringFill   = document.getElementById('bttRingFill');
+        const lucentiaEl = document.getElementById('lucentia');
         const CIRC       = 113.1;
         const reduce     = matchMedia('(prefers-reduced-motion: reduce)').matches;
         let ticking      = false;
+        let lucentiaNear = false;
+        let cardsCache   = null;
+
+        if (lucentiaEl && !reduce && this.finePointer) {
+            new IntersectionObserver(entries => {
+                lucentiaNear = entries[entries.length - 1].isIntersecting;
+            }, { rootMargin: '160px 0px' }).observe(lucentiaEl);
+        }
+
+        const getCards = () => {
+            if (!cardsCache || !cardsCache.length || !cardsCache[0].box.isConnected) {
+                cardsCache = [...document.querySelectorAll('.lucentia-card .item-image-container')].map(box => ({
+                    card: box.closest('.lucentia-card'),
+                    box,
+                    img: box.querySelector('.item-image')
+                })).filter(c => c.img);
+            }
+            return cardsCache;
+        };
 
         const update = () => {
-            const maxScroll = Math.max(1, this._docH() - window.innerHeight);
+            const vh = window.innerHeight;
+            const maxScroll = Math.max(1, this._docH() - vh);
             const y = Math.min(Math.max(window.scrollY, 0), maxScroll);
             const ratio = y / maxScroll;
 
+            // Phase 1: Batch DOM reads before writes (zero layout thrash)
+            let writes = null;
+            if (lucentiaNear && !reduce && this.finePointer && !document.documentElement.classList.contains('lite') && this.lucentiaView === 'series') {
+                const list = getCards();
+                writes = [];
+                for (let i = 0; i < list.length; i++) {
+                    const c = list[i];
+                    if (c.card && c.card.matches(':hover')) continue;
+                    const r = c.box.getBoundingClientRect();
+                    if (r.bottom < 0 || r.top > vh) continue;
+                    const p = ((r.top + r.height * 0.5) / vh - 0.5) * 14;
+                    writes.push([c.img, p.toFixed(1)]);
+                }
+            }
+
+            // Phase 2: Batch DOM writes
             header?.classList.toggle('scrolled', y > 32);
             if (headerProg) headerProg.style.transform = `scaleX(${ratio})`;
             backToTop?.classList.toggle('visible', y > 480);
             if (ringFill) ringFill.style.strokeDashoffset = String(CIRC * (1 - ratio));
-
-            // Gentle GPU micro-parallax on visible Lucentia cards (desktop only)
-            if (!reduce && this.finePointer && !document.documentElement.classList.contains('lite')) {
-                document.querySelectorAll('.lucentia-card .item-image-container').forEach(box => {
-                    const r = box.getBoundingClientRect();
-                    if (r.bottom < 0 || r.top > window.innerHeight) return;
-                    const p = ((r.top + r.height / 2) / window.innerHeight - 0.5) * 14;
-                    const img = box.querySelector('.item-image');
-                    if (img && !box.closest('.lucentia-card:hover')) {
-                        img.style.transform = `translate3d(0, ${p.toFixed(1)}px, 0) scale(1.06)`;
-                    }
-                });
+            if (writes) {
+                for (let i = 0; i < writes.length; i++) {
+                    writes[i][0].style.transform = `translate3d(0, ${writes[i][1]}px, 0) scale(1.06)`;
+                }
             }
             ticking = false;
         };
@@ -3064,9 +3195,16 @@ class Lightbox {
         });
 
         this.imgWrap.addEventListener('wheel', e => {
+            if (!this.isOpen) return;
             e.preventDefault();
             this.stopSlideshow();
-            this._zoomStep(e.deltaY < 0 ? 0.25 : -0.25, e.clientX, e.clientY);
+            const isDiscrete = e.deltaMode !== 0 || (typeof e.wheelDeltaY === 'number' && e.wheelDeltaY !== 0 && Math.abs(e.wheelDeltaY) % 120 === 0 && Math.abs(e.deltaY) >= 40);
+            const step = e.ctrlKey
+                ? Math.max(-0.35, Math.min(0.35, -e.deltaY * 0.015))
+                : isDiscrete
+                    ? (e.deltaY < 0 ? 0.25 : -0.25)
+                    : Math.max(-0.25, Math.min(0.25, -e.deltaY * 0.004));
+            if (Math.abs(step) > 0.001) this._zoomStep(step, e.clientX, e.clientY);
         }, { passive: false });
 
         this.imgWrap.addEventListener('mousedown', e => {

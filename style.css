@@ -13,7 +13,7 @@
 
 /* ---------- 1. Design Tokens ---------- */
 :root {
-    --km-build: '2026-12-04a';
+    --km-build: '2026-12-05a';
 
     /* Obsidian Gallery Palette */
     --bg: #070706;
@@ -98,7 +98,7 @@ body.light-mode {
 }
 
 html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     scroll-padding-top: calc(var(--header-h) + 76px);
     font-size: 100%;
     scrollbar-gutter: stable;
@@ -112,6 +112,7 @@ body {
     color: var(--ink);
     line-height: 1.65;
     overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
@@ -214,7 +215,8 @@ html.theme-vt *, html.theme-vt *::before, html.theme-vt *::after { transition: n
     z-index: 9000;
     opacity: 0.028;
     contain: strict;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    transform: translateZ(0);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size: 200px 200px;
 }
 
@@ -463,8 +465,8 @@ body.pal-open .atmo-wash { animation-play-state: paused; }
     padding-block: 0.75rem;
     background: var(--glass);
     border-bottom-color: var(--hairline);
-    backdrop-filter: blur(16px) saturate(1.15);
-    -webkit-backdrop-filter: blur(16px) saturate(1.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 .header-progress {
@@ -1282,8 +1284,8 @@ body.pal-open .marquee-track { animation-play-state: paused; }
     background: var(--glass);
     border-bottom: 1px solid var(--hairline);
     padding: 0.75rem 0;
-    backdrop-filter: blur(16px) saturate(1.15);
-    -webkit-backdrop-filter: blur(16px) saturate(1.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     transition: background-color 0.35s var(--ease-smooth);
 }
 
