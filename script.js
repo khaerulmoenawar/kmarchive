@@ -206,18 +206,19 @@ const svgIcon = (name, cls) => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox=
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const lowEnd = cores <= 2 || memory <= 2 || saveData;
     const q = new URLSearchParams(location.search);
-    if (lowEnd && !q.has('nolite')) root.classList.add('lite');
+    const lite = lowEnd && !q.has('nolite');
+    if (lite) root.classList.add('lite');
     window.KM_FX = {
-        tilt: !lowEnd && !reducedMotion,
-        cta: !lowEnd && !reducedMotion,
-        scrub: !lowEnd && !reducedMotion,
-        smooth: !lowEnd && !reducedMotion
+        tilt: !lite && !reducedMotion,
+        cta: !lite && !reducedMotion,
+        scrub: !lite && !reducedMotion,
+        smooth: !lite && !reducedMotion
     };
     (q.get('fx') || '').split(',').forEach(t => {
         if (t[0] === '-' && t.slice(1) in window.KM_FX) window.KM_FX[t.slice(1)] = false;
     });
 })();
-window.KM_BUILD = '2026-12-05a';
+window.KM_BUILD = '2026-12-05b';
 
 const FOCUSABLE_SEL = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -235,7 +236,7 @@ function trapFocus(container, e) {
     }
 }
 
-/* ---------- Native-First Smooth Scroll & Passive Velocity Bus ---------- */
+/* ---------- Hybrid Smooth Scroll (Native Trackpad + Silky Mouse Glide) ---------- */
 class SmoothScrollEngine {
     constructor() {
         this.velocity = 0;
@@ -249,19 +250,22 @@ class SmoothScrollEngine {
         this._lastScrollT = performance.now();
         this._lastWheelT = 0;
         this._trackpadUntil = 0;
+        this._scroller = null; // null => window, Element => #detailModal
 
-        // Always track scroll velocity passively so VelocityMarquee reacts smoothly
+        // Always track page scroll velocity passively so VelocityMarquee reacts smoothly
         // even under native 120Hz MacBook trackpad / touch scrolling.
         window.addEventListener('scroll', () => {
             const now = performance.now();
             const y = window.scrollY;
-            if (!this.running) {
+            if (!this.running || this._scroller) {
                 const dt = Math.max(8, Math.min(80, now - this._lastScrollT));
                 const dy = y - this._lastScrollY;
                 const inst = (dy / dt) * 16 * 0.35;
                 this.velocity = Math.max(-45, Math.min(45, this.velocity * 0.45 + inst * 0.55));
-                this.currentY = y;
-                this.targetY = y;
+                if (!this.running) {
+                    this.currentY = y;
+                    this.targetY = y;
+                }
             }
             this._lastScrollY = y;
             this._lastScrollT = now;
@@ -271,34 +275,37 @@ class SmoothScrollEngine {
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
         const nav = navigator;
         const plat = (nav.userAgentData?.platform || nav.platform || nav.userAgent || '').toLowerCase();
-        // macOS / iPadOS already deliver hardware-accelerated 120Hz off-main-thread inertial
-        // trackpad & Magic Mouse scrolling. Never attach a non-passive wheel interceptor there.
-        const isApple = /mac|iphone|ipad|ipod/.test(plat);
-        if (!fine || reduce || isApple || !window.KM_FX.smooth || document.documentElement.classList.contains('lite')) return;
+        const isTouchIOS = /iphone|ipad|ipod/.test(plat) || (plat.includes('mac') && nav.maxTouchPoints > 1);
+        this._isMac = plat.includes('mac') && !isTouchIOS;
+
+        if (!fine || reduce || isTouchIOS || !window.KM_FX.smooth || document.documentElement.classList.contains('lite')) return;
 
         this.enabled = true;
         this._bindDiscreteWheel();
     }
 
     sampleVelocity(dt) {
-        if (!this.running && Math.abs(this.velocity) > 0.01) {
+        if ((!this.running || this._scroller) && Math.abs(this.velocity) > 0.01) {
             this.velocity *= Math.exp(-8.5 * dt);
             if (Math.abs(this.velocity) < 0.05) this.velocity = 0;
         }
         return this.velocity;
     }
 
-    stop() {
-        if (!this.running) return;
-        cancelAnimationFrame(this._raf);
-        this._raf = 0;
-        this.running = false;
-        this.currentY = window.scrollY;
-        this.targetY = window.scrollY;
-        this._lastScrollY = window.scrollY;
+    _readPos(scroller) {
+        return scroller ? scroller.scrollTop : window.scrollY;
     }
 
-    _jump(y) {
+    _maxPos(scroller) {
+        if (scroller) return Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+        return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    }
+
+    _writePos(scroller, y) {
+        if (scroller) {
+            scroller.scrollTop = y;
+            return;
+        }
         try {
             window.scrollTo({ top: y, left: 0, behavior: 'instant' });
         } catch (e) {
@@ -306,47 +313,120 @@ class SmoothScrollEngine {
         }
     }
 
-    _blocked(target) {
-        const b = document.body.classList;
-        if (b.contains('modal-open') || b.contains('lb-open') || b.contains('pal-open') || b.contains('sc-open') || b.contains('exh-open')) return true;
-        if (target?.closest?.('select, textarea, .km-pal-list, .modal-gallery')) return true;
-        return false;
+    stop() {
+        if (!this.running) return;
+        cancelAnimationFrame(this._raf);
+        this._raf = 0;
+        this.running = false;
+        const y = this._readPos(this._scroller);
+        this.currentY = y;
+        this.targetY = y;
+        if (!this._scroller) this._lastScrollY = y;
+        this._scroller = null;
     }
 
-    _isTrackpadEvent(e, now) {
-        if (e.deltaMode !== 0) return false; // line/page mode is always a discrete mouse wheel
-        if (e.deltaX !== 0) return true;     // diagonal/horizontal micro-drift => touchpad
-        if (!Number.isInteger(e.deltaY)) return true; // sub-pixel delta => precision touchpad
-        const absY = Math.abs(e.deltaY);
-        if (absY < 40) return true;          // fine pixel ticks => touchpad / smooth wheel
-        if (typeof e.wheelDeltaY === 'number' && e.wheelDeltaY !== 0 && Math.abs(e.wheelDeltaY) % 120 !== 0) {
-            return true;                     // non-120 multiples => Windows Precision Touchpad
+    _resolveScroller(target) {
+        const b = document.body.classList;
+        if (b.contains('lb-open') || b.contains('pal-open') || b.contains('sc-open') || b.contains('exh-open')) return false;
+        if (target?.closest?.('select, textarea, .km-pal-list, .modal-gallery')) return false;
+        if (b.contains('modal-open')) {
+            const modal = document.getElementById('detailModal');
+            if (!modal || !modal.classList.contains('active')) return false;
+            return modal.scrollHeight > modal.clientHeight + 1 ? modal : false;
         }
-        if (now - this._lastWheelT < 22 && absY < 90) return true;
+        return null; // main window
+    }
+
+    // Strict allowlist for discrete notched mouse wheels (Windows, Linux & external macOS mice).
+    // MacBook trackpads, Magic Mouse, & Windows Precision Touchpads return false => 100% native scroll.
+    _isDiscreteMouseWheel(e, now) {
+        const dt = now - this._lastWheelT;
+        this._lastWheelT = now;
+
+        // Horizontal/diagonal micro-drift is a trackpad or Magic Mouse
+        if (e.deltaX !== 0) {
+            this._trackpadUntil = now + 900;
+            return false;
+        }
+
+        // Line / page mode (e.g. Firefox notched wheel on macOS, Windows, Linux)
+        if (e.deltaMode !== 0) {
+            this._trackpadUntil = 0;
+            return true;
+        }
+
+        const absY = Math.abs(e.deltaY);
+        if (absY === 0) return false;
+
+        // Check wheelDeltaY BEFORE deltaY integer test:
+        // At 125%/150%/175% DPI scaling or browser zoom != 100%, Chromium fires fractional
+        // deltaY (e.g. 66.6667) even for mechanical notched mice whose wheelDeltaY is ±120.
+        if (typeof e.wheelDeltaY === 'number' && e.wheelDeltaY !== 0) {
+            const absWD = Math.abs(e.wheelDeltaY);
+            if (absWD % 120 === 0 && absY >= 28) {
+                const ratio = absWD / absY;
+                // Trackpads synthesize wheelDeltaY = -3 * deltaY (so deltaY=40 hits -120 with ratio=3.0)
+                // and some drivers clamp wheelDeltaY to ±120 even on tiny pixel deltas (ratio > 4).
+                const looksLikeTrackpadHit = ratio > 4 || (Math.abs(ratio - 3) < 0.08 && absY <= 40 && (this._isMac || dt < 45 || now < this._trackpadUntil));
+                if (looksLikeTrackpadHit) {
+                    this._trackpadUntil = now + 900;
+                    return false;
+                }
+                // Seamless handoff from trackpad -> mouse once fingers lift (>80ms gap)
+                if (now >= this._trackpadUntil || (dt > 80 && ratio < 2.6)) {
+                    this._trackpadUntil = 0;
+                    return true;
+                }
+                return false;
+            }
+            this._trackpadUntil = now + 900;
+            return false;
+        }
+
+        // Fallback when wheelDeltaY is absent (non-Chromium pixel mode):
+        // Keep continuous trackpad streams strictly native; smooth isolated integer wheel clicks.
+        if (now >= this._trackpadUntil && Number.isInteger(e.deltaY) && absY >= 48 && dt >= 45) {
+            return true;
+        }
+        this._trackpadUntil = now + 900;
         return false;
     }
 
     _bindDiscreteWheel() {
         window.addEventListener('wheel', e => {
-            if (!this.enabled || e.ctrlKey || e.metaKey || e.shiftKey || this._blocked(e.target)) return;
+            if (!this.enabled || e.ctrlKey || e.metaKey || e.shiftKey) return;
+            const scroller = this._resolveScroller(e.target);
+            if (scroller === false) return;
+
             const now = performance.now();
-            if (this._isTrackpadEvent(e, now)) {
-                this._trackpadUntil = now + 1200;
-                this._lastWheelT = now;
-                this.stop(); // hand off instantly to native OS precision touchpad momentum
+            if (!this._isDiscreteMouseWheel(e, now)) {
+                this.stop(); // hand off instantaneously to native OS trackpad momentum
                 return;
             }
-            this._lastWheelT = now;
-            if (now < this._trackpadUntil) return;
-            if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+
+            const delta = e.deltaMode === 1 ? e.deltaY * 36 : e.deltaMode === 2 ? e.deltaY * window.innerHeight * 0.85 : e.deltaY;
+            const max = this._maxPos(scroller);
+            if (max <= 0) return;
+
+            if (this.running && this._scroller !== scroller) this.stop();
+            const cur = this.running ? this.currentY : this._readPos(scroller);
+
+            // At scroll boundaries with outward push, let native behavior pass through cleanly
+            if ((cur <= 0 && delta < 0 && (!this.running || this.targetY <= 0)) ||
+                (cur >= max && delta > 0 && (!this.running || this.targetY >= max))) {
+                return;
+            }
 
             e.preventDefault();
             if (!this.running) {
-                this.currentY = window.scrollY;
-                this.targetY = window.scrollY;
+                this._scroller = scroller;
+                this.currentY = cur;
+                this.targetY = cur;
+            } else if (Math.sign(delta) !== Math.sign(this.targetY - this.currentY)) {
+                // Instant direction reversal — never drag leftover momentum against user intent
+                this.targetY = this.currentY;
             }
-            const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-            const delta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+
             this.targetY = Math.max(0, Math.min(max, this.targetY + delta));
             this._kick();
         }, { passive: false });
@@ -364,7 +444,7 @@ class SmoothScrollEngine {
     }
 
     scrollTo(y) {
-        const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const max = this._maxPos(null);
         const dest = Math.max(0, Math.min(max, y));
         this.stop();
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -377,25 +457,33 @@ class SmoothScrollEngine {
         this._lastTick = performance.now();
         const step = now => {
             if (!this.running) return;
+            const scroller = this._scroller;
+            if (scroller && !scroller.classList.contains('active')) {
+                this.stop();
+                return;
+            }
             const dt = Math.min(0.05, Math.max(0.001, (now - this._lastTick) / 1000));
             this._lastTick = now;
             const diff = this.targetY - this.currentY;
-            // Frame-rate-independent exponential damping (consistent across 60Hz / 120Hz / 144Hz+)
-            const alpha = 1 - Math.exp(-14 * dt);
-            const delta = diff * alpha;
-            this.velocity = Math.max(-45, Math.min(45, (delta / dt) * 0.016));
-            this.currentY += delta;
-            if (Math.abs(diff) < 0.5) {
+            // Silky Lenis-grade frame-rate-independent damping (~37% in 50ms, ~96% in 350ms across 60/120/144/240Hz)
+            const alpha = 1 - Math.exp(-9.2 * dt);
+            const stepDelta = diff * alpha;
+            if (!scroller) {
+                this.velocity = Math.max(-45, Math.min(45, (stepDelta / dt) * 0.016));
+            }
+            this.currentY += stepDelta;
+            if (Math.abs(diff) < 0.35) {
                 this.currentY = this.targetY;
-                this.velocity = 0;
-                this._jump(Math.round(this.currentY));
-                this._lastScrollY = window.scrollY;
+                if (!scroller) this.velocity = 0;
+                this._writePos(scroller, Math.round(this.currentY));
+                if (!scroller) this._lastScrollY = window.scrollY;
                 this.running = false;
+                this._scroller = null;
                 this._raf = 0;
                 return;
             }
-            this._jump(this.currentY);
-            this._lastScrollY = this.currentY;
+            this._writePos(scroller, this.currentY);
+            if (!scroller) this._lastScrollY = this.currentY;
             this._raf = requestAnimationFrame(step);
         };
         this._raf = requestAnimationFrame(step);
@@ -2137,6 +2225,7 @@ class Portfolio {
     }
 
     openModal(item, startPhotoIdx = 0) {
+        this.smooth?.stop();
         this._hideQuotePopover?.();
         this.currentItem = item;
         const isWriting = portfolioData.eloquentia.includes(item);
@@ -2313,6 +2402,7 @@ class Portfolio {
     }
 
     _closeModalNow() {
+        this.smooth?.stop();
         const modal = document.getElementById('detailModal');
         if (!modal?.classList.contains('active')) return;
         modal.classList.remove('active', 'zen-mode');
